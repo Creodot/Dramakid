@@ -54,7 +54,7 @@ export function Footer() {
             width={2000}
             height={667}
             sizes="(min-width: 1360px) 78rem, 92vw"
-            className="mt-12 h-auto w-[92vw] max-w-[78rem] select-none drop-shadow-[0_0_40px_rgb(255_170_80/0.35)] md:mt-20"
+            className="mt-12 h-auto w-[78vw] max-w-[62rem] select-none drop-shadow-[0_0_40px_rgb(255_170_80/0.45)] md:mt-20"
           />
         </div>
       </div>
