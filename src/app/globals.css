@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f6f3ed;
+  --color-navy: #1b2a49;
+  --color-ink: #424a5b;
+  --color-sun: #ffc93c;
+  --color-coral: #ffafa1;
+  --color-mint: #8adcb1;
+  --color-sky: #57bce8;
+  --color-lilac: #c7b0fb;
+
+  --font-sans: var(--font-parkinsans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-navy);
+    font-weight: 600;
+    letter-spacing: -0.8px;
+  }
+
+  h1 {
+    line-height: 1;
+  }
+
+  h2,
+  h3,
+  h4 {
+    line-height: 1.1;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* 1280px content column, the same 4-column rhythm as the page guide lines. */
+  .container-x {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 1360px) {
+    .container-x {
+      padding-inline: 0;
+    }
+  }
+
+  .label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-navy);
+  }
+
+  .section-pad {
+    padding-block: 7.5rem;
+  }
+
+  @media (max-width: 767px) {
+    .section-pad {
+      padding-block: 5rem;
+    }
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
