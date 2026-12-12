@@ -328,3 +328,25 @@
     url("/images/stage-floor.jpg") center 30% / cover,
     var(--color-stage);
 }
+
+/* Homepage program cards: two identical sets slide left forever; -50% lands exactly on the second set's start. */
+.program-marquee-track {
+  animation: program-marquee 55s linear infinite;
+}
+.program-marquee:hover .program-marquee-track,
+.program-marquee:focus-within .program-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes program-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .program-marquee {
+    overflow-x: auto;
+  }
+  .program-marquee-track {
+    animation: none;
+  }
+}

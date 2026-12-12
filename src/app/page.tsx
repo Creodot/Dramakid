@@ -102,15 +102,21 @@ export default function Home() {
             }
           />
         </div>
-        <div className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-1 overflow-x-auto px-1">
-          {programs.map((p, i) => (
-            <ProgramCard
-              key={p.slug}
-              program={p}
-              index={i}
-              className="w-[80vw] shrink-0 snap-start sm:w-[24rem] lg:w-[26.5rem]"
-            />
-          ))}
+        <div className="program-marquee mt-14 overflow-hidden">
+          <div className="program-marquee-track flex w-max">
+            {[0, 1].map((copy) => (
+              <div key={copy} inert={copy === 1} className="flex shrink-0 gap-4 pr-4">
+                {programs.map((p, i) => (
+                  <ProgramCard
+                    key={p.slug}
+                    program={p}
+                    index={i}
+                    className="w-[78vw] shrink-0 sm:w-[24rem] lg:w-[26.5rem]"
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
         <div className="container-x mt-10 flex justify-center">
           <ButtonLink href="/programs">All programs</ButtonLink>
