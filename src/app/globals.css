@@ -323,9 +323,3 @@
     url("/images/stage-floor.jpg") center 30% / cover,
     var(--color-stage);
 }
-
-/* ---------- Footer stage backdrop ---------- */
-
-.footer-backdrop {
-  background: url("/images/stage-backdrop.jpg") center bottom / cover, #0a0606;
-}

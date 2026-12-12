@@ -37,25 +37,25 @@ const columns = [
 export function Footer() {
   return (
     <footer className="relative">
-      <div className="relative overflow-hidden">
-        <div className="footer-backdrop absolute inset-0" />
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-black/60" />
-
-        <div className="relative flex flex-col items-center gap-8 px-5 pb-10 pt-32 text-center md:pt-44">
+      <div className="relative overflow-hidden bg-[#030202]">
+        <div className="relative z-10 flex flex-col items-center gap-8 px-5 pb-8 pt-32 text-center md:pt-44">
           <h2 className="max-w-xl text-4xl text-cream md:text-6xl">
             Not sure which class is right?
           </h2>
           <ButtonLink href="/find-a-class" variant="cream">
             Find a Class
           </ButtonLink>
+        </div>
+        <div className="relative -mx-[25vw] -mt-[30vw] md:mx-0 md:-mt-[20vw]">
           <Image
-            src="/images/drama-kids-marquee.png"
+            src="/images/footer-marquee-wall.jpg"
             alt="Drama Kids"
-            width={2000}
-            height={667}
-            sizes="(min-width: 1360px) 78rem, 92vw"
-            className="mt-12 h-auto w-[78vw] max-w-[62rem] select-none drop-shadow-[0_0_40px_rgb(255_170_80/0.45)] md:mt-20"
+            width={1586}
+            height={992}
+            sizes="(min-width: 768px) 100vw, 150vw"
+            className="h-auto w-full select-none"
           />
+          <div className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-[#030202] to-transparent" />
         </div>
       </div>
 
