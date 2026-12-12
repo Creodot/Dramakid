@@ -2,11 +2,16 @@
 // Phone, email and address are not published on the current site, so they
 // are left out until Drama Kids confirms them.
 
-// Photos are 2x upscales of the dramakids.com originals, served from public/images.
+// Photos are HD versions of the dramakids.com originals, served from public/images.
 const media = (path: string) => `/images/${path.split("/").pop()}`;
 
 export const site = {
   name: "Drama Kids",
+  legalName: "Drama Kids International, Inc.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dramakids.com",
+  description:
+    "After-school drama and acting classes for kids ages 4–18. Drama Kids builds confidence, creativity and public speaking skills in schools and communities across the U.S.",
+  foundingDate: "1985",
   tagline: "We Set the Stage for Success®",
   franchiseUrl: "https://dramakidsfranchise.com/",
   logo: "/images/drama-kids-logo-light.svg",
@@ -35,17 +40,36 @@ export const images = {
   laughing: media("2021/06/Drama-students-sitting-laughing.jpg"),
   highFive: media("2021/06/High-Five.jpg"),
   teaching: media("2021/06/Teaching-opportunities.jpg"),
-  take2a: media("2023/11/Take-2-Carousel-new.jpg"),
   take2c: media("2023/11/Take-2-Carousel-new-3.jpg"),
+  campsFront: media("2021/06/Camps-front.jpg"),
+  wizard: media("2021/06/Wizard-front.jpg"),
 };
 
 export const skills = [
-  { title: "Confidence", text: "Kids learn to stand tall, speak up and trust their own voice." },
-  { title: "Creative Thinking", text: "Improv and story building stretch imaginations every week." },
-  { title: "Public Speaking", text: "Projection, articulation and poise for the classroom and beyond." },
-  { title: "Self-Esteem", text: "Positive encouragement that meets every child where they are." },
-  { title: "Acting Abilities", text: "Voice, movement and character work from a proven curriculum." },
-  { title: "Leadership & Teamwork", text: "Whole-class plays teach kids to listen, share and lead." },
+  {
+    title: "Confidence",
+    text: "Kids learn to stand tall, speak up and trust their own voice.",
+  },
+  {
+    title: "Creative Thinking",
+    text: "Improv and story building stretch imaginations every week.",
+  },
+  {
+    title: "Public Speaking",
+    text: "Projection, articulation and poise for the classroom and beyond.",
+  },
+  {
+    title: "Self-Esteem",
+    text: "Positive encouragement that meets every child where they are.",
+  },
+  {
+    title: "Acting Abilities",
+    text: "Voice, movement and character work from a proven curriculum.",
+  },
+  {
+    title: "Leadership & Teamwork",
+    text: "Whole-class plays teach kids to listen, share and lead.",
+  },
 ];
 
 export const stats = [
@@ -199,14 +223,12 @@ export const testimonials: Testimonial[] = [
     role: "Teacher",
   },
   {
-    quote:
-      "The best after-school program we have tried. It has helped my child understand and handle emotions.",
+    quote: "The best after-school program we have tried. It has helped my child understand and handle emotions.",
     name: "Mandy Cassiano",
     role: "Parent",
   },
   {
-    quote:
-      "My daughter's confidence has grown so much. The instructors are what make the difference.",
+    quote: "My daughter's confidence has grown so much. The instructors are what make the difference.",
     name: "Tina Hill",
     role: "Parent",
   },
@@ -235,10 +257,84 @@ export const testimonials: Testimonial[] = [
 export const videoTestimonials = ["B-65gsN0tiQ", "Etv5QlIXPEw", "lmyVoldRhb4", "3Rbfm8IWowY"];
 
 export const ageGroups = [
-  { ages: "4–5", label: "years old", program: "KinderKids", color: "bg-sun" },
-  { ages: "6–8", label: "years old", program: "Lower Primary", color: "bg-coral" },
-  { ages: "9–11", label: "years old", program: "Upper Primary", color: "bg-mint" },
-  { ages: "12–17", label: "years old", program: "Acting Academy", color: "bg-sky" },
+  {
+    ages: "4–5",
+    label: "years old",
+    program: "KinderKids",
+    slug: "kinderkids",
+    color: "bg-sun",
+  },
+  {
+    ages: "6–8",
+    label: "years old",
+    program: "Lower Primary",
+    slug: "lower-primary",
+    color: "bg-coral",
+  },
+  {
+    ages: "9–11",
+    label: "years old",
+    program: "Upper Primary",
+    slug: "upper-primary",
+    color: "bg-mint",
+  },
+  {
+    ages: "12–17",
+    label: "years old",
+    program: "Acting Academy",
+    slug: "acting-academy",
+    color: "bg-sky",
+  },
+];
+
+export type Faq = { question: string; answer: string };
+
+export const programFaqs: Faq[] = [
+  {
+    question: "What ages does Drama Kids teach?",
+    answer:
+      "Ages 4 to 18. KinderKids is for ages 4–5, Lower Primary for grades K–2, Upper Primary for grades 3–5 and Acting Academy for grades 6–12.",
+  },
+  {
+    question: "How long is each drama class?",
+    answer: "Every class is one hour, once a week, after school, with 4–6 activities that change every week.",
+  },
+  {
+    question: "Where are classes held?",
+    answer:
+      "In-school classes run at your child's school right after the bell. Community classes run at public locations near you where anyone can attend.",
+  },
+  {
+    question: "Does my child need acting experience?",
+    answer:
+      "No. There are no auditions and everyone gets a part. Positive encouragement meets every child where they are, whether they are shy or outgoing.",
+  },
+  {
+    question: "Can we join in the middle of the year?",
+    answer: "Yes. New lessons start every week, so families can enroll any time during the school year.",
+  },
+  {
+    question: "Do students perform?",
+    answer:
+      "Every class ends with kids sharing their work. Acting Academy finishes with an end-of-year showcase, and Take 2 is an add-on class for students who want real stage productions.",
+  },
+];
+
+export const campFaqs: Faq[] = [
+  {
+    question: "How long are Drama Kids camps?",
+    answer: "Camps run for one or two weeks, on half-day or full-day schedules.",
+  },
+  {
+    question: "What is the difference between the two camps?",
+    answer:
+      "Actor's Workshop is packed with games, improv and scene work. In Performance Academy, campers rehearse and stage a full musical production by the end of camp.",
+  },
+  {
+    question: "When and where do camps run?",
+    answer:
+      "Camps run during summer and school holidays. Dates and availability vary by location, so check with your local Drama Kids.",
+  },
 ];
 
 export const skillCards = [
@@ -267,15 +363,37 @@ export const skillCards = [
 export const features = [
   { title: "Speech & voice", text: "Projection, articulation and expression." },
   { title: "Creative movement", text: "Using the body to tell a story." },
-  { title: "Improvisation", text: "Quick thinking and scene starters in small groups." },
-  { title: "Plays & showcases", text: "Whole-class plays and end-of-year performances." },
+  {
+    title: "Improvisation",
+    text: "Quick thinking and scene starters in small groups.",
+  },
+  {
+    title: "Plays & showcases",
+    text: "Whole-class plays and end-of-year performances.",
+  },
 ];
 
 export const classTimeline = [
-  { time: "0 min", title: "Arrival & warm-up", text: "Name games and energy to get started." },
-  { time: "10 min", title: "Speech", text: "Voice and articulation exercises." },
+  {
+    time: "0 min",
+    title: "Arrival & warm-up",
+    text: "Name games and energy to get started.",
+  },
+  {
+    time: "10 min",
+    title: "Speech",
+    text: "Voice and articulation exercises.",
+  },
   { time: "20 min", title: "Movement", text: "Creative movement and mime." },
-  { time: "30 min", title: "Main lesson", text: "Whole-class play or scene work." },
+  {
+    time: "30 min",
+    title: "Main lesson",
+    text: "Whole-class play or scene work.",
+  },
   { time: "50 min", title: "Improv", text: "Small groups invent a scene." },
-  { time: "60 min", title: "Curtain call", text: "Share, applaud and head home." },
+  {
+    time: "60 min",
+    title: "Curtain call",
+    text: "Share, applaud and head home.",
+  },
 ];

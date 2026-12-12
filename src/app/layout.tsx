@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Parkinsans } from "next/font/google";
 import { CurtainIntro } from "@/components/CurtainIntro";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
+import { site } from "@/lib/content";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const parkinsans = Parkinsans({
@@ -11,19 +14,51 @@ const parkinsans = Parkinsans({
   adjustFontFallback: false,
 });
 
+const defaultTitle = "Drama Kids | After-School Drama & Acting Classes for Kids";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
-    default: "Drama Kids | After-School Drama & Acting Classes",
+    default: defaultTitle,
     template: "%s | Drama Kids",
   },
-  description:
-    "The nation's largest after-school drama program. Drama and acting classes for ages 4–18 that build confidence, creativity and public speaking skills.",
+  description: site.description,
+  applicationName: site.name,
+  keywords: [
+    "drama classes for kids",
+    "acting classes for kids",
+    "after-school drama program",
+    "kids theater classes",
+    "public speaking for kids",
+    "drama camps",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: defaultTitle,
+    description: site.description,
+    url: "/",
+    siteName: site.name,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1b2a49",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${parkinsans.variable} antialiased`}>
       <body className="relative isolate flex min-h-dvh flex-col">
+        <JsonLd data={organizationJsonLd} />
+        <JsonLd data={websiteJsonLd} />
         <CurtainIntro />
         <GuideLines />
         <a

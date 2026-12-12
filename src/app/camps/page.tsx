@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
-import { PageHero, PhotoCard, Statement } from "@/components/sections";
+import { FaqSection, PageHero, PhotoCard, Statement } from "@/components/sections";
 import { ButtonLink, SectionHeading } from "@/components/ui";
-import { camps, images } from "@/lib/content";
+import { campFaqs, camps, images } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Camps & Events",
-  description: "Summer and holiday drama and acting camps. One- and two-week camps, half-day or full-day.",
-};
+export const metadata = pageMetadata({
+  title: "Summer Drama Camps for Kids",
+  description:
+    "Summer and holiday drama and acting camps for kids. One- and two-week camps, half-day or full-day: Actor's Workshop and Performance Academy.",
+  path: "/camps",
+});
 
 const details = [
   { label: "Length", value: "1 or 2 weeks" },
@@ -27,7 +29,8 @@ export default function Camps() {
           </>
         }
         intro="Summer and holiday drama and acting camps that keep kids creating, performing and making friends."
-        image={images.take2a}
+        image={images.campsFront}
+        crumbs={[{ name: "Camps & Events", path: "/camps" }]}
       />
 
       <section className="container-x section-pad">
@@ -45,7 +48,11 @@ export default function Camps() {
       </section>
 
       <section className="container-x section-pad !pt-0">
-        <SectionHeading label="Two ways to camp" title="Choose your camp" intro="Dates and availability vary by location." />
+        <SectionHeading
+          label="Two ways to camp"
+          title="Choose your camp"
+          intro="Dates and availability vary by location."
+        />
         <div className="mt-14 grid gap-1 md:grid-cols-2">
           {camps.map((c, i) => (
             <PhotoCard
@@ -66,6 +73,8 @@ export default function Camps() {
           <ButtonLink href="/find-a-class">Find camps near you</ButtonLink>
         </div>
       </section>
+
+      <FaqSection faqs={campFaqs} title="Camp questions" />
     </>
   );
 }

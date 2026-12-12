@@ -37,7 +37,7 @@ const columns = [
 /** CTA photo band, giant wordmark, then newsletter + link columns, as in the reference footer. */
 export function Footer() {
   return (
-    <footer className="relative">
+    <footer className="relative [contain-intrinsic-size:auto_1400px] [content-visibility:auto]">
       <div className="relative overflow-hidden bg-[#030202]">
         <div className="relative z-10 flex flex-col items-center gap-8 px-5 pb-8 pt-32 text-center md:pt-44">
           <h2 className="max-w-xl text-4xl text-cream md:text-6xl">

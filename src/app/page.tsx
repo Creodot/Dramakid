@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { preload } from "react-dom";
 import { featureIcons } from "@/components/FeatureIcons";
 import { PhotoTimeline, ProgramCard, Statement } from "@/components/sections";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
@@ -17,6 +18,9 @@ const rightStats = [
 const featureColors = ["bg-sky", "bg-coral", "bg-mint", "bg-lilac"];
 
 export default function Home() {
+  // The poster is the hero's first paint, so fetch it before anything else.
+  preload("/videos/hero-poster.jpg", { as: "image", fetchPriority: "high" });
+
   return (
     <>
       {/* Hero: full-bleed photo, headline bottom-left, social proof centre, card bottom-right */}
@@ -24,7 +28,6 @@ export default function Home() {
         <div className="relative h-[calc(100svh-8px)] min-h-[44rem] overflow-hidden rounded-3xl bg-navy">
           <video
             className="absolute inset-0 size-full object-cover"
-            src="/videos/hero.mp4"
             poster="/videos/hero-poster.jpg"
             autoPlay
             muted
@@ -32,7 +35,10 @@ export default function Home() {
             playsInline
             preload="auto"
             aria-label="Drama Kids students performing and playing drama games"
-          />
+          >
+            <source src="/videos/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+            <source src="/videos/hero.mp4" type="video/mp4" />
+          </video>
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30" />
 
           <div className="absolute inset-x-0 bottom-0 flex flex-col gap-8 px-5 pb-8 md:px-10 md:pb-10">
@@ -61,10 +67,22 @@ export default function Home() {
         <div className="mt-20 grid grid-cols-2 gap-y-10 md:grid-cols-4">
           <StatColumn stats={leftStats} align="right" className="order-2 md:order-1" />
           <div className="relative order-1 col-span-1 aspect-[4/5] overflow-hidden rounded-2xl md:order-2 md:mx-2">
-            <Image src={images.laughing} alt="Students laughing together" fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
+            <Image
+              src={images.laughing}
+              alt="Students laughing together"
+              fill
+              sizes="(min-width: 768px) 25vw, 50vw"
+              className="object-cover"
+            />
           </div>
           <div className="relative order-1 col-span-1 aspect-[4/5] overflow-hidden rounded-2xl md:order-3 md:mx-2">
-            <Image src={images.story} alt="A Drama Kids class" fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
+            <Image
+              src={images.story}
+              alt="A Drama Kids class"
+              fill
+              sizes="(min-width: 768px) 25vw, 50vw"
+              className="object-cover"
+            />
           </div>
           <StatColumn stats={rightStats} align="left" className="order-3 md:order-4" />
         </div>
@@ -73,11 +91,25 @@ export default function Home() {
       {/* Programs: heading + horizontally scrolling photo cards */}
       <section className="section-pad !pt-0">
         <div className="container-x">
-          <SectionHeading label="Programs" title={<>Our drama<br />programs</>} />
+          <SectionHeading
+            label="Programs"
+            title={
+              <>
+                Our drama
+                <br />
+                programs
+              </>
+            }
+          />
         </div>
         <div className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-1 overflow-x-auto px-1">
           {programs.map((p, i) => (
-            <ProgramCard key={p.slug} program={p} index={i} className="w-[80vw] shrink-0 snap-start sm:w-[24rem] lg:w-[26.5rem]" />
+            <ProgramCard
+              key={p.slug}
+              program={p}
+              index={i}
+              className="w-[80vw] shrink-0 snap-start sm:w-[24rem] lg:w-[26.5rem]"
+            />
           ))}
         </div>
         <div className="container-x mt-10 flex justify-center">
@@ -94,7 +126,9 @@ export default function Home() {
         <div className="mt-16 grid gap-x-0 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {skillCards.map((s, i) => (
             <article key={s.title} className="flex flex-col gap-5 sm:px-2">
-              <div className={`relative overflow-hidden rounded-2xl ${i % 2 === 0 ? "aspect-[4/5]" : "aspect-[4/3] lg:mt-auto"}`}>
+              <div
+                className={`relative overflow-hidden rounded-2xl ${i % 2 === 0 ? "aspect-[4/5]" : "aspect-[4/3] lg:mt-auto"}`}
+              >
                 <Image src={s.image} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
               </div>
               <div className="px-1">
@@ -123,14 +157,22 @@ export default function Home() {
               <ButtonLink href="/programs">How classes work</ButtonLink>
             </div>
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl lg:col-span-2 lg:mx-auto lg:w-[26rem]">
-              <Image src={images.circle} alt="Students sitting in a circle during class" fill sizes="(min-width: 1024px) 26rem, 100vw" className="object-cover" />
+              <Image
+                src={images.circle}
+                alt="Students sitting in a circle during class"
+                fill
+                sizes="(min-width: 1024px) 26rem, 100vw"
+                className="object-cover"
+              />
             </div>
             <ul className="flex flex-col gap-8">
               {features.map((f, i) => {
                 const Icon = featureIcons[i];
                 return (
                   <li key={f.title} className="flex gap-4">
-                    <span className={`grid size-12 shrink-0 place-items-center rounded-lg text-navy ${featureColors[i]}`}>
+                    <span
+                      className={`grid size-12 shrink-0 place-items-center rounded-lg text-navy ${featureColors[i]}`}
+                    >
                       <Icon />
                     </span>
                     <div>
@@ -148,7 +190,10 @@ export default function Home() {
       {/* A class at Drama Kids: heading, wide photo, timeline bar overlaid at the bottom */}
       <section className="section-pad">
         <div className="container-x">
-          <SectionHeading title="An hour at Drama Kids" intro="A steady, playful routine helps kids feel safe to try something new. Here is how a typical class goes." />
+          <SectionHeading
+            title="An hour at Drama Kids"
+            intro="A steady, playful routine helps kids feel safe to try something new. Here is how a typical class goes."
+          />
         </div>
         <PhotoTimeline
           image={images.teaching}
@@ -178,7 +223,9 @@ function StatColumn({
   className?: string;
 }) {
   return (
-    <dl className={`flex flex-col justify-between gap-8 px-2 py-2 md:px-4 ${align === "right" ? "md:items-end md:text-right" : ""} ${className}`}>
+    <dl
+      className={`flex flex-col justify-between gap-8 px-2 py-2 md:px-4 ${align === "right" ? "md:items-end md:text-right" : ""} ${className}`}
+    >
       {stats.map((s) => (
         <div key={s.value} className="flex flex-col gap-1 md:flex-row md:items-center md:gap-3">
           <dt className="order-2 text-xs leading-tight">

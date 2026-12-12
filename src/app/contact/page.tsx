@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero } from "@/components/sections";
 import { ButtonLink } from "@/components/ui";
 import { images } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Contact the Drama Kids national office or your local Drama Kids.",
-};
+export const metadata = pageMetadata({
+  title: "Contact Us",
+  description:
+    "Contact Drama Kids about after-school drama classes, bringing Drama Kids to your school, or teaching with us. Messages reach the national office.",
+  path: "/contact",
+});
 
 export default function Contact() {
   return (
@@ -18,6 +20,7 @@ export default function Contact() {
         title="Let's get connected"
         intro="Questions about classes, bringing Drama Kids to your school, or teaching with us? Send us a note."
         image={images.highFive}
+        crumbs={[{ name: "Contact", path: "/contact" }]}
       />
 
       <section className="container-x section-pad grid gap-1 lg:grid-cols-4">
@@ -34,7 +37,13 @@ export default function Contact() {
           <ContactForm />
         </div>
         <div className="relative hidden overflow-hidden rounded-2xl lg:block">
-          <Image src={images.teaching} alt="A Drama Kids teacher leading a class" fill sizes="25vw" className="object-cover" />
+          <Image
+            src={images.teaching}
+            alt="A Drama Kids teacher leading a class"
+            fill
+            sizes="25vw"
+            className="object-cover"
+          />
         </div>
       </section>
     </>

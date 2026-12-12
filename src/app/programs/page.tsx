@@ -1,21 +1,24 @@
-import type { Metadata } from "next";
-import { PageHero, PhotoTimeline, ProgramCard } from "@/components/sections";
+import { AgeGroupGrid, ClassFormatGrid, FaqSection, PageHero, ProgramCard } from "@/components/sections";
 import { SectionHeading } from "@/components/ui";
-import { classTimeline, images, programs } from "@/lib/content";
+import { images, programFaqs, programs } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Programs",
-  description: "Drama and acting programs for ages 4–18: KinderKids, Lower Primary, Upper Primary, Composite, Acting Academy and Take 2.",
-};
+export const metadata = pageMetadata({
+  title: "Drama & Acting Programs for Kids",
+  description:
+    "Drama and acting classes for ages 4–18: KinderKids, Lower Primary, Upper Primary, Composite, Acting Academy and Take 2. One hour a week, in schools and communities.",
+  path: "/programs",
+});
 
 export default function Programs() {
   return (
     <>
       <PageHero
-        eyebrow="Programs"
+        eyebrow="Programs · Ages 4 to 18"
         title="The Drama Kids difference"
-        intro="Positive encouragement and unique drama activities that meet every child where they are. Programs for ages 4–18."
+        intro="Positive encouragement and unique drama activities that meet every child where they are."
         image={images.line}
+        crumbs={[{ name: "Programs", path: "/programs" }]}
       />
 
       <section className="container-x section-pad">
@@ -31,22 +34,26 @@ export default function Programs() {
         </div>
       </section>
 
-      <section className="section-pad !pt-0">
-        <div className="container-x">
-          <SectionHeading
-            label="Our secret sauce"
-            title="One hour, once a week"
-            intro="New lessons every week, and families can enroll any time during the school year."
-          />
+      {/* Age guide: each tile jumps to its program */}
+      <section className="px-1">
+        <div className="rounded-3xl bg-sun/25 px-5 py-24 md:py-32">
+          <div className="mx-auto flex max-w-[80rem] flex-col gap-14">
+            <SectionHeading label="Age guide" title="Not sure where to start?" intro="Start with your child's age." />
+            <AgeGroupGrid />
+          </div>
         </div>
-        <PhotoTimeline
-          image={images.circle}
-          alt="Students sitting in a circle"
-          steps={classTimeline}
-          frameClassName="min-h-[40rem]"
-          listClassName="grid-cols-2 md:grid-cols-3 xl:grid-cols-6"
-        />
       </section>
+
+      <section className="container-x section-pad">
+        <SectionHeading
+          label="Where classes happen"
+          title="One hour, once a week"
+          intro="New lessons every week, and families can enroll any time during the school year."
+        />
+        <ClassFormatGrid />
+      </section>
+
+      <FaqSection faqs={programFaqs} />
     </>
   );
 }
