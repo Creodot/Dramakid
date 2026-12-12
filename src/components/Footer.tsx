@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/content";
+import { FooterCurtain } from "./FooterCurtain";
 import { NewsletterForm } from "./NewsletterForm";
 import { ButtonLink, externalLinkProps } from "./ui";
 
@@ -46,17 +47,18 @@ export function Footer() {
             Find a Class
           </ButtonLink>
         </div>
-        <div className="relative -mx-[25vw] -mt-[30vw] md:mx-0 md:-mt-[20vw]">
+        <div className="relative -mx-[50vw] -mt-[45vw] md:mx-0 md:-mt-[20vw]">
           <Image
-            src="/images/footer-marquee-wall.jpg"
+            src="/images/footer-stage-sign.jpg"
             alt="Drama Kids"
-            width={1586}
-            height={992}
-            sizes="(min-width: 768px) 100vw, 150vw"
+            width={1585}
+            height={720}
+            sizes="(min-width: 768px) 100vw, 200vw"
             className="h-auto w-full select-none"
           />
           <div className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-[#030202] to-transparent" />
         </div>
+        <FooterCurtain />
       </div>
 
       {/* Stage floor: wooden planks under the links. */}

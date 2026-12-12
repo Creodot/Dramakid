@@ -112,7 +112,7 @@
   }
 }
 
-/* ---------- Stage curtain intro ---------- */
+/* ---------- Stage curtain (page-load intro and footer) ---------- */
 
 .curtain-side {
   position: absolute;
@@ -172,11 +172,11 @@
   animation: curtain-gather 1500ms cubic-bezier(0.65, 0, 0.35, 1) var(--delay) both;
 }
 
-.curtain[data-phase="open"] .curtain-side-left {
+.curtain-intro[data-phase="open"] .curtain-side-left {
   animation: curtain-exit 700ms cubic-bezier(0.5, 0, 0.75, 0) 1500ms both;
 }
 
-.curtain[data-phase="open"] .curtain-side-right {
+.curtain-intro[data-phase="open"] .curtain-side-right {
   animation: curtain-exit-right 700ms cubic-bezier(0.5, 0, 0.75, 0) 1500ms both;
 }
 
@@ -185,9 +185,14 @@
     animation: none;
   }
 
-  .curtain[data-phase="open"] {
+  .curtain-intro[data-phase="open"] {
     opacity: 0;
     transition: opacity 400ms ease;
+  }
+
+  /* the footer curtain just appears already gathered at the sides */
+  .curtain-footer[data-phase="open"] .curtain-strip {
+    transform: translateX(var(--tx)) scaleX(0.6);
   }
 }
 
