@@ -37,7 +37,7 @@ const columns = [
 export function Footer() {
   return (
     <footer className="relative">
-      <div className="relative overflow-hidden rounded-t-3xl">
+      <div className="relative overflow-hidden">
         <div className="footer-backdrop absolute inset-0" />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-black/60" />
 
