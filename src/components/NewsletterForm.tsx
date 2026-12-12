@@ -37,8 +37,8 @@ export function NewsletterForm() {
           Subscribe
         </button>
       </div>
-      <label className="flex items-center gap-2 text-xs">
-        <input type="checkbox" required className="size-4 accent-navy" />I agree to receive emails from Drama Kids
+      <label className="flex items-center gap-2 text-xs text-cream/70">
+        <input type="checkbox" required className="size-4 accent-sun" />I agree to receive emails from Drama Kids
       </label>
     </form>
   );

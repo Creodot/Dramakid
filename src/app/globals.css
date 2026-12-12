@@ -8,6 +8,7 @@
   --color-coral: #ffafa1;
   --color-mint: #8adcb1;
   --color-sky: #57bce8;
+  --color-stage: #140c08;
   --color-lilac: #c7b0fb;
 
   --font-sans: var(--font-parkinsans), ui-sans-serif, system-ui, sans-serif;
@@ -109,4 +110,216 @@
       transform: none;
     }
   }
+}
+
+/* ---------- Stage curtain intro ---------- */
+
+.curtain-side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50vw;
+  filter: brightness(1.35) saturate(1.25) hue-rotate(-6deg) drop-shadow(10px 0 24px rgb(0 0 0 / 0.55));
+}
+
+/* the right side is the left side mirrored, so the same motion runs outward */
+.curtain-side-right {
+  left: 50vw;
+  transform: scaleX(-1);
+}
+
+.curtain-strip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--left);
+  width: calc(50vw / 10 + 0.4vw);
+  transform-origin: 0 0;
+  background: url("/images/curtain-velvet.jpg") calc(var(--left) * -1) 0 / 50.4vw 100% no-repeat;
+}
+
+@keyframes curtain-gather {
+  0% {
+    transform: translateX(0) scaleX(1) skewX(0);
+    filter: brightness(1);
+  }
+  40% {
+    transform: translateX(calc(var(--tx) * 0.35)) scaleX(0.9) skewX(3deg);
+  }
+  80% {
+    transform: translateX(calc(var(--tx) * 1.02)) scaleX(0.62) skewX(-0.8deg);
+  }
+  100% {
+    transform: translateX(var(--tx)) scaleX(0.6) skewX(0);
+    filter: brightness(0.75);
+  }
+}
+
+@keyframes curtain-exit {
+  to {
+    transform: translateX(-30vw);
+  }
+}
+
+@keyframes curtain-exit-right {
+  to {
+    transform: scaleX(-1) translateX(-30vw);
+  }
+}
+
+.curtain[data-phase="open"] .curtain-strip {
+  animation: curtain-gather 1500ms cubic-bezier(0.65, 0, 0.35, 1) var(--delay) both;
+}
+
+.curtain[data-phase="open"] .curtain-side-left {
+  animation: curtain-exit 700ms cubic-bezier(0.5, 0, 0.75, 0) 1500ms both;
+}
+
+.curtain[data-phase="open"] .curtain-side-right {
+  animation: curtain-exit-right 700ms cubic-bezier(0.5, 0, 0.75, 0) 1500ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain[data-phase="open"] :is(.curtain-strip, .curtain-side-left, .curtain-side-right) {
+    animation: none;
+  }
+
+  .curtain[data-phase="open"] {
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+}
+
+/* ---------- Animated feature icons ---------- */
+
+.ficon * {
+  transform-box: fill-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Speech: megaphone pumps, waves ripple outward */
+  .ficon-megaphone {
+    transform-origin: 30% 50%;
+    animation: ficon-pump 1.8s ease-in-out infinite;
+  }
+  .ficon-wave {
+    transform-origin: 0% 50%;
+    animation: ficon-wave 1.8s ease-out infinite;
+  }
+  .ficon-wave:nth-of-type(2) { animation-delay: 0.18s; }
+  .ficon-wave:nth-of-type(3) { animation-delay: 0.36s; }
+
+  /* Movement: dancer bobs, limbs swing */
+  .ficon-dancer { animation: ficon-bob 1.2s ease-in-out infinite; }
+  .ficon-arm-l { transform-origin: 100% 100%; animation: ficon-arm-l 1.2s ease-in-out infinite; }
+  .ficon-arm-r { transform-origin: 0% 100%; animation: ficon-arm-r 1.2s ease-in-out infinite; }
+  .ficon-leg-l { transform-origin: 100% 0%; animation: ficon-leg 1.2s ease-in-out infinite; }
+  .ficon-leg-r { transform-origin: 0% 0%; animation: ficon-leg 1.2s ease-in-out infinite reverse; }
+  .ficon-swoosh { animation: ficon-swoosh 1.2s ease-in-out infinite; }
+  .ficon-swoosh-2 { animation-delay: 0.6s; }
+
+  /* Improv: bulb flickers on, rays pop */
+  .ficon-bulb { animation: ficon-glow 2.4s ease-in-out infinite; }
+  .ficon-filament { animation: ficon-filament 2.4s ease-in-out infinite; }
+  .ficon-ray {
+    transform-origin: center;
+    animation: ficon-ray 2.4s ease-out infinite;
+  }
+  .ficon-ray:nth-child(2) { animation-delay: 0.05s; }
+  .ficon-ray:nth-child(3) { animation-delay: 0.1s; }
+  .ficon-ray:nth-child(4) { animation-delay: 0.1s; }
+  .ficon-ray:nth-child(5) { animation-delay: 0.05s; }
+
+  /* Showcase: star sways and shines, sparkles twinkle */
+  .ficon-star {
+    transform-origin: center;
+    animation: ficon-star 2.6s ease-in-out infinite;
+  }
+  .ficon-sparkle {
+    transform-origin: center;
+    animation: ficon-twinkle 2.6s ease-in-out infinite;
+  }
+  .ficon-sparkle-2 { animation-delay: 0.9s; }
+  .ficon-sparkle-3 { animation-delay: 1.7s; }
+}
+
+@keyframes ficon-pump {
+  0%, 100% { transform: scale(1) rotate(0); }
+  15% { transform: scale(1.08) rotate(-4deg); }
+  30% { transform: scale(1) rotate(0); }
+}
+
+@keyframes ficon-wave {
+  0% { opacity: 0; transform: translateX(-2px) scale(0.7); }
+  25% { opacity: 1; }
+  70%, 100% { opacity: 0; transform: translateX(2px) scale(1.1); }
+}
+
+@keyframes ficon-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+
+@keyframes ficon-arm-l {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(-35deg); }
+}
+
+@keyframes ficon-arm-r {
+  0%, 100% { transform: rotate(-30deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes ficon-leg {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(18deg); }
+}
+
+@keyframes ficon-swoosh {
+  0%, 100% { opacity: 0; transform: translateX(0); }
+  50% { opacity: 0.8; transform: translateX(1px); }
+}
+
+@keyframes ficon-glow {
+  0%, 20% { fill: transparent; }
+  26% { fill: rgb(255 255 255 / 0.9); }
+  30% { fill: transparent; }
+  36%, 85% { fill: rgb(255 255 255 / 0.9); }
+  100% { fill: transparent; }
+}
+
+@keyframes ficon-filament {
+  0%, 20% { opacity: 0.35; }
+  26% { opacity: 1; }
+  30% { opacity: 0.35; }
+  36%, 85% { opacity: 1; }
+  100% { opacity: 0.35; }
+}
+
+@keyframes ficon-ray {
+  0%, 34% { opacity: 0; transform: scale(0.2); }
+  44% { opacity: 1; transform: scale(1.25); }
+  56%, 80% { opacity: 1; transform: scale(1); }
+  92%, 100% { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes ficon-star {
+  0%, 100% { transform: rotate(-8deg) scale(0.94); }
+  50% { transform: rotate(8deg) scale(1.06); }
+}
+
+@keyframes ficon-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.2) rotate(0); }
+  20% { opacity: 1; transform: scale(1.2) rotate(45deg); }
+  40% { opacity: 0; transform: scale(0.2) rotate(90deg); }
+}
+
+/* ---------- Footer stage floor ---------- */
+
+.stage-floor {
+  background:
+    linear-gradient(180deg, rgb(20 12 8 / 0.85), rgb(20 12 8 / 0.5) 35%, rgb(20 12 8 / 0.62)),
+    url("/images/stage-floor.jpg") center 30% / cover,
+    var(--color-stage);
 }

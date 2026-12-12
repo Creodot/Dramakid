@@ -24,7 +24,8 @@ Then open http://localhost:3000.
 
 ## Before launch
 
-- Photos are loaded from the current dramakids.com media library (`images.remotePatterns` in `next.config.ts`). Move them into `public/` when the domain switches over.
+- Photos in `public/images` are AI-enhanced HD versions (via Codex) of the small (512–800px) originals on dramakids.com, checked against the originals for faces and poses. Five where the AI changed details are plain 2x upscales instead. Swap in the full-resolution originals from Drama Kids when available, keeping the same filenames.
+- The hero video (`public/videos/hero.mp4`) is the current site's homepage loop, re-encoded for the web without audio.
 - The contact and newsletter forms don't send anything yet (look for the `TODO` comments).
 - Find a Class links to the current site's location map until the location data is exported.
 - The phone, email and mailing address aren't on the current site, so they're left out until Drama Kids confirms them.

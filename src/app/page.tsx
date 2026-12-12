@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { HeroCard } from "@/components/HeroCard";
-import { PhotoTimeline, ProgramCard, Statement, TestimonialCard } from "@/components/sections";
+import { featureIcons } from "@/components/FeatureIcons";
+import { PhotoTimeline, ProgramCard, Statement } from "@/components/sections";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
-import { Badge, ButtonLink, SectionHeading, StarIcon } from "@/components/ui";
-import { classTimeline, features, images, programs, skillCards, testimonials } from "@/lib/content";
+import { Badge, ButtonLink, SectionHeading } from "@/components/ui";
+import { classTimeline, features, images, programs, skillCards } from "@/lib/content";
 
 const leftStats = [
   { value: "50k+", label: ["Students", "on stage"] },
@@ -22,10 +22,20 @@ export default function Home() {
       {/* Hero: full-bleed photo, headline bottom-left, social proof centre, card bottom-right */}
       <section className="p-1">
         <div className="relative h-[calc(100svh-8px)] min-h-[44rem] overflow-hidden rounded-3xl bg-navy">
-          <Image src={images.hero} alt="Drama Kids students in a circle game" fill priority sizes="100vw" className="object-cover" />
+          <video
+            className="absolute inset-0 size-full object-cover"
+            src="/videos/hero.mp4"
+            poster="/videos/hero-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label="Drama Kids students performing and playing drama games"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30" />
 
-          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-8 px-5 pb-8 md:px-10 md:pb-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-8 px-5 pb-8 md:px-10 md:pb-10">
             <div className="reveal flex flex-col gap-5">
               <Badge>Now enrolling · Ages 4 to 18</Badge>
               <h1 className="text-[44px] text-cream sm:text-[64px] md:text-[88px]">
@@ -36,32 +46,6 @@ export default function Home() {
               <ButtonLink href="/find-a-class" variant="cream">
                 Find a Class
               </ButtonLink>
-            </div>
-
-            <div className="reveal hidden flex-col items-center gap-2 xl:flex" style={{ animationDelay: "120ms" }}>
-              <div className="flex -space-x-3">
-                {[images.smiling, images.heroSide, images.line].map((src) => (
-                  <span key={src} className="relative size-12 overflow-hidden rounded-full ring-2 ring-white">
-                    <Image src={src} alt="" fill sizes="48px" className="object-cover" />
-                  </span>
-                ))}
-                <span className="grid size-12 place-items-center rounded-full bg-cream text-xs font-semibold text-navy ring-2 ring-white">
-                  50k+
-                </span>
-              </div>
-              <p className="text-sm text-cream">Join any time in the school year</p>
-              <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-cream">
-                <StarIcon className="size-3.5 text-sun" /> Nation&apos;s largest after-school drama program
-              </p>
-            </div>
-
-            <div className="reveal hidden sm:block" style={{ animationDelay: "200ms" }}>
-              <HeroCard
-                slides={[
-                  { tag: "Take 2", title: "Everyone gets a part on stage", meta: "Add-on performance class", image: images.take2b, href: "/programs/take-2" },
-                  { tag: "Camps", title: "When school is out, drama is in!", meta: "Summer & holidays", image: images.take2a, href: "/camps" },
-                ]}
-              />
             </div>
           </div>
         </div>
@@ -101,17 +85,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Philosophy: oversized two-line title with an inline portrait, four columns below */}
+      {/* Philosophy: oversized two-line title, four columns below */}
       <section className="container-x section-pad !pt-0">
-        <h2 className="text-[17vw] leading-[0.9] tracking-[-0.05em] md:text-[150px]">
+        <h2 className="mx-auto w-fit text-[17vw] leading-[0.9] tracking-[-0.05em] md:text-[150px]">
           <span className="block">the drama</span>
-          <span className="flex items-center justify-end gap-3">
-            Ki
-            <span className="relative inline-block size-[0.7em] overflow-hidden rounded-full align-middle ring-4 ring-cream">
-              <Image src={images.heroSide} alt="" fill sizes="120px" className="object-cover" />
-            </span>
-            ds way
-          </span>
+          <span className="block text-right md:pl-[2.6em] md:text-left">Kids way</span>
         </h2>
         <div className="mt-16 grid gap-x-0 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {skillCards.map((s, i) => (
@@ -148,17 +126,20 @@ export default function Home() {
               <Image src={images.circle} alt="Students sitting in a circle during class" fill sizes="(min-width: 1024px) 26rem, 100vw" className="object-cover" />
             </div>
             <ul className="flex flex-col gap-8">
-              {features.map((f, i) => (
-                <li key={f.title} className="flex gap-4">
-                  <span className={`grid size-12 shrink-0 place-items-center rounded-lg text-navy ${featureColors[i]}`}>
-                    <span className="text-lg font-bold">{f.glyph}</span>
-                  </span>
-                  <div>
-                    <h3 className="text-base">{f.title}</h3>
-                    <p className="mt-1 text-sm">{f.text}</p>
-                  </div>
-                </li>
-              ))}
+              {features.map((f, i) => {
+                const Icon = featureIcons[i];
+                return (
+                  <li key={f.title} className="flex gap-4">
+                    <span className={`grid size-12 shrink-0 place-items-center rounded-lg text-navy ${featureColors[i]}`}>
+                      <Icon />
+                    </span>
+                    <div>
+                      <h3 className="text-base">{f.title}</h3>
+                      <p className="mt-1 text-sm">{f.text}</p>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
@@ -178,20 +159,10 @@ export default function Home() {
         />
       </section>
 
-      {/* Testimonials: big centred quote, then cards in the middle two columns */}
+      {/* Testimonials: big centred rotating quote */}
       <section className="container-x section-pad !pt-0">
         <p className="label mb-10 text-center">Family stories</p>
         <TestimonialSlider />
-        <ul className="mx-auto mt-20 grid max-w-[40rem] gap-1 sm:grid-cols-2">
-          {testimonials.slice(4).map((t) => (
-            <TestimonialCard key={t.name} testimonial={t} className="odd:sm:translate-y-0 even:sm:translate-y-16" />
-          ))}
-        </ul>
-        <div className="mt-28 flex justify-center">
-          <ButtonLink href="/testimonials" variant="sun">
-            More family stories
-          </ButtonLink>
-        </div>
       </section>
     </>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Parkinsans } from "next/font/google";
+import { CurtainIntro } from "@/components/CurtainIntro";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import "./globals.css";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${parkinsans.variable} antialiased`}>
       <body className="relative isolate flex min-h-dvh flex-col">
+        <CurtainIntro />
         <GuideLines />
         <a
           href="#main"

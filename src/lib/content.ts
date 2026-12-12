@@ -2,14 +2,14 @@
 // Phone, email and address are not published on the current site, so they
 // are left out until Drama Kids confirms them.
 
-const media = (path: string) =>
-  `https://dramakids.com/wp-content/uploads/${path}`;
+// Photos are 2x upscales of the dramakids.com originals, served from public/images.
+const media = (path: string) => `/images/${path.split("/").pop()}`;
 
 export const site = {
   name: "Drama Kids",
   tagline: "We Set the Stage for Success®",
   franchiseUrl: "https://dramakidsfranchise.com/",
-  logo: media("2023/05/Drama-Kids-Logo-2016.png"),
+  logo: "/images/drama-kids-logo-light.svg",
   social: [
     { label: "Facebook", href: "https://www.facebook.com/dramakids" },
     { label: "YouTube", href: "https://www.youtube.com/user/DramaKidsIntl" },
@@ -28,7 +28,6 @@ export const nav = [
 
 export const images = {
   hero: media("2021/06/Group-of-Drama-Kids-students-making-a-circle.jpg"),
-  heroSide: media("2021/06/Drama-student-with-expressive-face.jpg"),
   line: media("2021/06/Line-of-young-Drama-Kids-students.jpg"),
   smiling: media("2021/06/Three-smiling-Drama-Kids-students.jpg"),
   circle: media("2021/06/Drama-Kids-sitting-in-a-circle.jpg"),
@@ -36,9 +35,7 @@ export const images = {
   laughing: media("2021/06/Drama-students-sitting-laughing.jpg"),
   highFive: media("2021/06/High-Five.jpg"),
   teaching: media("2021/06/Teaching-opportunities.jpg"),
-  franchise: media("2023/07/Become-A-Drama-Kids-Owner-Graphic82.png"),
   take2a: media("2023/11/Take-2-Carousel-new.jpg"),
-  take2b: media("2023/11/Take-2-Carousel-new-2.jpg"),
   take2c: media("2023/11/Take-2-Carousel-new-3.jpg"),
 };
 
@@ -268,10 +265,10 @@ export const skillCards = [
 ];
 
 export const features = [
-  { glyph: "Aa", title: "Speech & voice", text: "Projection, articulation and expression." },
-  { glyph: "~", title: "Creative movement", text: "Using the body to tell a story." },
-  { glyph: "?!", title: "Improvisation", text: "Quick thinking and scene starters in small groups." },
-  { glyph: "★", title: "Plays & showcases", text: "Whole-class plays and end-of-year performances." },
+  { title: "Speech & voice", text: "Projection, articulation and expression." },
+  { title: "Creative movement", text: "Using the body to tell a story." },
+  { title: "Improvisation", text: "Quick thinking and scene starters in small groups." },
+  { title: "Plays & showcases", text: "Whole-class plays and end-of-year performances." },
 ];
 
 export const classTimeline = [
