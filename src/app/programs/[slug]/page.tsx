@@ -10,9 +10,6 @@ import { absoluteUrl, organizationId, pageMetadata } from "@/lib/seo";
 // A second photo per program (same order as `programs`) so the body doesn't repeat the hero.
 const bodyPhotos = [images.highFive, images.laughing, images.story, images.teaching, images.smiling, images.wizard];
 
-// Every program page is prerendered, so a blocking read of params is fine.
-export const instant = false;
-
 export function generateStaticParams() {
   return programs.map((p) => ({ slug: p.slug }));
 }
@@ -22,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/programs/[slug]">
   const program = programs.find((p) => p.slug === slug);
   if (!program) return {};
   return pageMetadata({
-    title: `${program.name} Drama Classes (${program.ages})`,
+    title: `${program.name} (${program.ages})`,
     description: `${program.summary} ${program.body[0]}`.slice(0, 158).replace(/\s+\S*$/, "") + "…",
     path: `/programs/${program.slug}`,
   });

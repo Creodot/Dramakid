@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { programs } from "@/lib/content";
 import { absoluteUrl } from "@/lib/seo";
 
+// Generated once at build time (required for the static GitHub Pages export).
+export const dynamic = "force-static";
+
 // Bump when page content changes; a fixed date keeps the sitemap stable between builds.
 const LAST_UPDATED = new Date("2026-12-12");
 

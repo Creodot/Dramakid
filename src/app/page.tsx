@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { preload } from "react-dom";
 import { featureIcons } from "@/components/FeatureIcons";
 import { PhotoTimeline, ProgramCard, Statement } from "@/components/sections";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
 import { Badge, ButtonLink, SectionHeading } from "@/components/ui";
+import { asset } from "@/lib/asset";
 import { classTimeline, features, images, programs, skillCards } from "@/lib/content";
 
 const leftStats = [
@@ -15,20 +17,24 @@ const rightStats = [
   { value: "4–18", label: ["Ages we", "teach"] },
 ];
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 const featureColors = ["bg-sky", "bg-coral", "bg-mint", "bg-lilac"];
 
 export default function Home() {
   // The poster is the hero's first paint, so fetch it before anything else.
-  preload("/videos/hero-poster.jpg", { as: "image", fetchPriority: "high" });
+  preload(asset("/videos/hero-poster.jpg"), { as: "image", fetchPriority: "high" });
 
   return (
     <>
       {/* Hero: full-bleed photo, headline bottom-left, social proof centre, card bottom-right */}
       <section className="p-1">
-        <div className="relative h-[calc(100svh-8px)] min-h-[44rem] overflow-hidden rounded-3xl bg-navy">
+        <div className="relative h-[calc(100svh-8px)] min-h-[36rem] md:min-h-[44rem] overflow-hidden rounded-3xl bg-navy">
           <video
             className="absolute inset-0 size-full object-cover"
-            poster="/videos/hero-poster.jpg"
+            poster={asset("/videos/hero-poster.jpg")}
             autoPlay
             muted
             loop
@@ -36,8 +42,8 @@ export default function Home() {
             preload="auto"
             aria-label="Drama Kids students performing and playing drama games"
           >
-            <source src="/videos/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-            <source src="/videos/hero.mp4" type="video/mp4" />
+            <source src={asset("/videos/hero-mobile.mp4")} type="video/mp4" media="(max-width: 767px)" />
+            <source src={asset("/videos/hero.mp4")} type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30" />
 
@@ -102,7 +108,7 @@ export default function Home() {
             }
           />
         </div>
-        <div className="program-marquee mt-14 overflow-hidden">
+        <div className="program-marquee mt-14 overflow-x-clip">
           <div className="program-marquee-track flex w-max">
             {[0, 1].map((copy) => (
               <div key={copy} inert={copy === 1} className="flex shrink-0 gap-4 pr-4">

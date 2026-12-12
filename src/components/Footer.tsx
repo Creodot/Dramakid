@@ -37,26 +37,20 @@ const columns = [
 /** CTA photo band, giant wordmark, then newsletter + link columns, as in the reference footer. */
 export function Footer() {
   return (
-    <footer className="relative [contain-intrinsic-size:auto_1400px] [content-visibility:auto]">
+    <footer className="relative">
       <div className="relative overflow-hidden bg-[#030202]">
-        <div className="relative z-10 flex flex-col items-center gap-8 px-5 pb-8 pt-32 text-center md:pt-44">
-          <h2 className="max-w-xl text-4xl text-cream md:text-6xl">
-            Not sure which class is right?
-          </h2>
+        <Image
+          src="/images/footer-brick-wall.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="select-none object-cover object-top"
+        />
+        <div className="relative z-10 flex min-h-[34rem] flex-col items-center justify-center gap-8 px-5 py-32 text-center md:min-h-[40rem]">
+          <h2 className="max-w-xl text-4xl text-cream md:text-6xl">Not sure which class is right?</h2>
           <ButtonLink href="/find-a-class" variant="cream">
             Find a Class
           </ButtonLink>
-        </div>
-        <div className="relative -mx-[50vw] -mt-[45vw] md:mx-0 md:-mt-[20vw]">
-          <Image
-            src="/images/footer-stage-sign.jpg"
-            alt="Drama Kids"
-            width={1585}
-            height={720}
-            sizes="(min-width: 768px) 100vw, 200vw"
-            className="h-auto w-full select-none"
-          />
-          <div className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-[#030202] to-transparent" />
         </div>
         <FooterCurtain />
       </div>
@@ -73,7 +67,7 @@ export function Footer() {
             <NewsletterForm />
           </div>
           <div className="hidden md:block" />
-          <div className="grid grid-cols-3 gap-8 md:col-span-2">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-2">
             {columns.map((col) => (
               <div key={col.title}>
                 <h3 className="label mb-4 !text-cream/60">{col.title}</h3>
@@ -97,11 +91,8 @@ export function Footer() {
 
         <div className="container-x relative flex flex-col justify-between gap-4 border-t border-cream/15 py-6 text-sm sm:flex-row sm:items-center">
           <p>
-            © 2026{" "}
-            <span className="font-semibold text-cream">
-              Drama Kids International, Inc.
-            </span>{" "}
-            {site.tagline}
+            © {new Date().getFullYear()}{" "}
+            <span className="font-semibold text-cream">Drama Kids International, Inc.</span> {site.tagline}
           </p>
           <ul className="flex gap-4">
             {site.social.map((s) => (

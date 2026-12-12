@@ -4,6 +4,7 @@ import { CurtainIntro } from "@/components/CurtainIntro";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { asset } from "@/lib/asset";
 import { site } from "@/lib/content";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
@@ -32,11 +33,9 @@ export const metadata: Metadata = {
     "public speaking for kids",
     "drama camps",
   ],
-  alternates: { canonical: "/" },
   openGraph: {
     title: defaultTitle,
     description: site.description,
-    url: "/",
     siteName: site.name,
     locale: "en_US",
     type: "website",
@@ -57,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${parkinsans.variable} antialiased`}>
       <body className="relative isolate flex min-h-dvh flex-col">
+        <style>{`:root{--curtain-image:url("${asset("/images/curtain-velvet.jpg")}");--stage-floor-image:url("${asset("/images/stage-floor.jpg")}")}`}</style>
         <JsonLd data={organizationJsonLd} />
         <JsonLd data={websiteJsonLd} />
         <CurtainIntro />

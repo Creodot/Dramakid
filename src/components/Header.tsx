@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/lib/content";
 import { externalLinkProps } from "./ui";
@@ -16,35 +17,74 @@ export function Header() {
   const [collapsed, setCollapsed] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const lastY = useRef(0);
+  const anchorY = useRef(0);
+  const isCollapsed = useRef(false);
+  const pathname = usePathname();
+  const [menuPath, setMenuPath] = useState(pathname);
+  // Close the mobile menu whenever the route changes (logo, Find a Class, back button).
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setOpen(false);
+  }
+
+  // Collapse only after a deliberate scroll: 24px down or 80px up from where the direction last changed.
+  // Clamping ignores rubber-band overscroll; below xl there are no links to hide, so it never collapses.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 1280px)");
+    let frame = 0;
+    const set = (value: boolean, y: number) => {
+      isCollapsed.current = value;
+      setCollapsed(value);
+      anchorY.current = y;
+    };
+    const update = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const y = Math.min(Math.max(window.scrollY, 0), max);
+      setScrolled(y > 40);
+      const delta = y - anchorY.current;
+      if (y < 80 || !wide.matches) set(false, y);
+      else if (!isCollapsed.current && delta > 24) set(true, y);
+      else if (isCollapsed.current && delta < -80) set(false, y);
+      // Keep the anchor at the furthest point in the current direction so reversals measure from there.
+      else if (isCollapsed.current ? delta > 0 : delta < 0) anchorY.current = y;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      const delta = y - lastY.current;
-      setScrolled(y > 40);
-      if (y < 80) setCollapsed(false);
-      else if (delta > 6) setCollapsed(true);
-      else if (delta < -6) setCollapsed(false);
-      if (Math.abs(delta) > 6) lastY.current = y;
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   const expanded = !collapsed || open;
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 md:pt-5">
+    <header
+      onFocusCapture={() => {
+        isCollapsed.current = false;
+        setCollapsed(false);
+      }}
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 md:pt-5"
+    >
       <div className="pointer-events-auto flex max-w-full flex-col">
         <div
-          className={`flex items-center rounded-full py-2 pl-2 pr-2.5 backdrop-blur-md transition-colors duration-500 ${
+          className={`flex items-center rounded-full py-2 pl-2 pr-2.5 backdrop-blur-md transition-[background-color,box-shadow] duration-500 ${
             scrolled ? "bg-navy/85 shadow-[0_10px_30px_rgb(27_42_73/0.25)]" : "bg-navy/60"
           }`}
         >
           <Link href="/" aria-label="Drama Kids home" className="shrink-0 rounded-full px-4 py-2">
-            <Image src={site.logo} alt="Drama Kids" width={194} height={51} className="h-8 w-auto md:h-9" priority />
+            <Image src={site.logo} alt="Drama Kids" width={194} height={51} className="h-8 w-auto md:h-9" preload />
           </Link>
 
           {/* Links: the 0fr/1fr grid column animates the width open and shut. */}
@@ -72,7 +112,7 @@ export function Header() {
             </nav>
           </div>
 
-          <span className={`transition-[width] duration-500 ${expanded ? "w-0" : "w-2 xl:w-3"}`} />
+          <span className={`transition-[width] duration-500 ${expanded ? "w-0" : "w-0 xl:w-3"}`} />
 
           <Link
             href="/find-a-class"
@@ -85,13 +125,16 @@ export function Header() {
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
             className="ml-1 grid size-11 shrink-0 place-items-center rounded-full bg-white/15 text-cream xl:hidden"
           >
             <span className="relative block h-3 w-4">
-              <span className={`absolute left-0 top-0 h-0.5 w-4 bg-current transition-transform ${open ? "translate-y-[5px] rotate-45" : ""}`} />
-              <span className={`absolute bottom-0 left-0 h-0.5 w-4 bg-current transition-transform ${open ? "-translate-y-[5px] -rotate-45" : ""}`} />
+              <span
+                className={`absolute left-0 top-0 h-0.5 w-4 bg-current transition-transform ${open ? "translate-y-[5px] rotate-45" : ""}`}
+              />
+              <span
+                className={`absolute bottom-0 left-0 h-0.5 w-4 bg-current transition-transform ${open ? "-translate-y-[5px] -rotate-45" : ""}`}
+              />
             </span>
           </button>
         </div>

@@ -21,7 +21,7 @@ export function NewsletterForm() {
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-3">
-      <div className="flex items-center rounded-full bg-white p-1 ring-1 ring-navy/10">
+      <div className="flex items-center rounded-full bg-white p-1 ring-1 ring-navy/10 focus-within:ring-2 focus-within:ring-navy">
         <label htmlFor="newsletter-email" className="sr-only">
           Email address
         </label>
@@ -33,7 +33,10 @@ export function NewsletterForm() {
           autoComplete="email"
           className="min-w-0 flex-1 bg-transparent px-4 text-sm text-navy placeholder:text-ink/60 focus:outline-none"
         />
-        <button type="submit" className="rounded-full bg-navy px-5 py-3 text-[13px] font-semibold text-cream hover:bg-ink">
+        <button
+          type="submit"
+          className="rounded-full bg-navy px-5 py-3 text-[13px] font-semibold text-cream hover:bg-ink"
+        >
           Subscribe
         </button>
       </div>

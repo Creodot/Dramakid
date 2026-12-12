@@ -13,7 +13,7 @@ const shareImage = {
 
 /** Absolute URL on the live site for a root-relative path. */
 export function absoluteUrl(path: string): string {
-  return new URL(path, site.url).toString();
+  return `${site.url}${path}`;
 }
 
 export const organizationId = absoluteUrl("/#organization");
