@@ -485,3 +485,325 @@
     animation: none;
   }
 }
+
+/* Round 4 posters. Keep the stage curtains and footer on the original theme. */
+main {
+  --color-sky: #88d4f4;
+  --poster-black: #11111a;
+  color: var(--color-navy);
+}
+
+main :is(h1, h2, .stat) {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.96;
+}
+
+main h2.text-4xl {
+  font-size: clamp(3rem, 5vw, 5rem);
+}
+
+main .label {
+  font-family: var(--font-mono-label), monospace;
+  letter-spacing: 0.09em;
+  font-weight: 400;
+}
+
+main p.label {
+  background: var(--poster-black);
+  color: white;
+  padding: 0.4rem 0.9rem;
+  width: fit-content;
+  margin-inline: auto;
+  rotate: -2deg;
+}
+
+/* Fade out before the bar closes, then reveal links after it opens. */
+.nav-links {
+  max-width: 48rem;
+  overflow: hidden;
+  transition: max-width 340ms cubic-bezier(.22, 1, .36, 1), opacity 120ms 190ms;
+}
+
+.nav-links[inert] {
+  max-width: 0;
+  opacity: 0;
+  transition: opacity 90ms, max-width 300ms 80ms cubic-bezier(.65, 0, .35, 1);
+}
+
+.nav-item {
+  transition: background-color 140ms, rotate 140ms;
+}
+
+.nav-item:focus-visible {
+  outline-offset: -3px;
+  background: var(--color-lilac);
+}
+
+.nav-frame, .nav-button, .action-link {
+  --depth: 4px;
+  --offset: var(--depth);
+  --edge: #11111a;
+  position: relative;
+  border: 2px solid var(--edge);
+}
+
+/* Draw both sides in one continuous shape with diagonal joins at the corners. */
+:is(.nav-frame, .nav-button, .action-link)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: -2px calc(-2px - var(--offset)) calc(-2px - var(--offset)) -2px;
+  background: var(--edge);
+  --join: calc(100% - var(--offset));
+  --overlap: calc(var(--join) - 1px);
+  clip-path: polygon(var(--join) 0, 100% var(--offset), 100% 100%,
+    var(--offset) 100%, 0 var(--join), 0 var(--overlap), var(--overlap) var(--overlap), var(--overlap) 0);
+  transition: inset 150ms ease-out, clip-path 150ms ease-out;
+}
+
+.nav-button, .action-link {
+  cursor: pointer;
+  transition: translate 150ms ease-out, background-color 150ms;
+}
+
+.nav-button {
+  --depth: 2px;
+}
+
+.action-link {
+  padding-inline: 1.4rem;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+@media (hover: hover) {
+  .nav-item:hover {
+    rotate: -2deg;
+    background: var(--color-lilac);
+  }
+
+  :is(.nav-button, .action-link):hover {
+    translate: -1px -1px;
+    --offset: calc(var(--depth) + 1px);
+  }
+}
+
+:is(.nav-button, .action-link):active {
+  translate: var(--depth) var(--depth);
+  --offset: 0px;
+}
+
+:is(.nav-button, .action-link):active, :is(.nav-button, .action-link):active::after {
+  transition-duration: 60ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links, .nav-links[inert], .nav-item, .nav-button, .action-link,
+  :is(.nav-button, .action-link)::after {
+    transition: none;
+  }
+
+  .nav-item:hover, :is(.nav-button, .action-link):is(:hover, :active) {
+    rotate: none;
+    translate: none;
+  }
+}
+
+.poster-sky { --paper: var(--color-sky); }
+.poster-lilac { --paper: var(--color-lilac); }
+.poster-mint { --paper: var(--color-mint); }
+.poster-coral { --paper: var(--color-coral); }
+.poster-yellow { --paper: #ffdb75; }
+
+.poster {
+  background: var(--paper);
+  overflow: clip;
+  padding: 9rem 6% 6rem;
+}
+
+.poster-grid {
+  max-width: 82rem;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 46% 50%;
+  gap: 4%;
+  align-items: center;
+}
+
+.poster-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.poster p.label {
+  background: none;
+  color: var(--color-navy);
+  margin: 0;
+  padding: 0;
+  rotate: none;
+  font-size: 0.875rem;
+}
+
+.speech {
+  position: relative;
+  rotate: -3deg;
+  background: var(--poster-black);
+  color: #fffdf7;
+  padding: 0.18em 0.3em 0.1em;
+  margin: 0.08em 0 0.35em;
+  text-align: center;
+  font-size: min(5.6vw, 5.2rem);
+  text-wrap: balance;
+  max-width: 100%;
+}
+
+:root {
+  --frame-gap: clamp(10px, 1.25vw, 16px);
+  --frame-angle: clamp(14px, 2vw, 36px);
+}
+
+/* Cut only the perimeter, leaving type and imagery upright. */
+.home-poster, .poster {
+  margin: var(--frame-gap);
+}
+
+.home-poster {
+  min-height: calc(100svh - 2 * var(--frame-gap));
+}
+
+.panel-inset, .site-footer {
+  padding: var(--frame-gap);
+}
+
+.angled-card {
+  --frame-angle: clamp(7px, 1vw, 13px);
+}
+
+.angled-icon {
+  --frame-angle: 4px;
+}
+
+.home-poster, .site-footer > div, .angled-panel, .angled-card, .angled-icon {
+  --inset: calc(var(--frame-angle) / 2);
+  --cut-up: polygon(0 var(--inset), 100% 0, calc(100% - var(--inset)) calc(100% - var(--frame-angle)), var(--inset) 100%);
+  --cut-down: polygon(var(--inset) 0, 100% var(--frame-angle), calc(100% - var(--inset)) 100%, 0 calc(100% - var(--inset)));
+  clip-path: var(--cut-up);
+}
+
+.site-footer > div, .panel-inset > .angled-panel, .angled-card:nth-child(even),
+li:nth-child(even) > :is(.angled-card, .angled-icon) {
+  clip-path: var(--cut-down);
+}
+
+/* Keep keyboard outlines and video player controls fully visible. */
+.angled-card:focus-within, .angled-card:has(iframe) {
+  clip-path: none;
+}
+
+.home-poster .poster-copy {
+  background: linear-gradient(0deg, #090919d9, #09091980 48%, transparent);
+}
+
+.home-poster .speech {
+  font-size: clamp(4.5rem, 6.7vw, 6.25rem);
+}
+
+.speech::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 18%;
+  border-top: 0.38em solid var(--poster-black);
+  border-right: 0.76em solid transparent;
+  transform: skewX(-20deg);
+}
+
+.film {
+  position: relative;
+  background: var(--poster-black);
+  aspect-ratio: 1.32;
+  padding: 6% 1.3%;
+  rotate: 4deg;
+  box-shadow: 0 10px 12px #11111a35;
+}
+
+.film::before, .film::after {
+  content: "";
+  position: absolute;
+  inset-inline: 1%;
+  height: 4%;
+  background: radial-gradient(ellipse, var(--paper) 50%, transparent 52%) left / 5% 160%;
+}
+
+.film::before { top: 2%; }
+.film::after { bottom: 2%; }
+
+@media (max-width: 899px) {
+  .poster {
+    padding: 7rem 7% 3.75rem;
+  }
+
+  .poster-grid {
+    max-width: 34rem;
+    grid-template-columns: 100%;
+    gap: 3rem;
+  }
+
+  .poster-copy {
+    align-items: center;
+    text-align: center;
+    gap: 1.1rem;
+  }
+
+  .poster nav ol { justify-content: center; }
+  .speech { font-size: min(11vw, 4.5rem); }
+  .home-poster .speech { font-size: min(14vw, 5.5rem); }
+}
+
+.skill-title {
+  font: 400 2.25rem/1 var(--font-display), sans-serif;
+  letter-spacing: 0;
+}
+
+.class-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  padding-left: 1.75rem;
+  align-items: baseline;
+}
+
+.class-steps li:not(:last-child) {
+  padding-bottom: 1.6rem;
+}
+
+.class-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 0.875rem;
+  left: 6px;
+  height: 100%;
+  width: 2px;
+  background: var(--color-navy);
+}
+
+.class-steps li::after {
+  content: "";
+  position: absolute;
+  top: 0.4375rem;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--color-navy);
+  border-radius: 50%;
+  background: var(--color-cream);
+}
+
+.class-steps li:is(:first-child, :last-child)::after {
+  background: var(--color-navy);
+}

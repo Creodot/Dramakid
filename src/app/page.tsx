@@ -4,7 +4,7 @@ import { preload } from "react-dom";
 import { featureIcons } from "@/components/FeatureIcons";
 import { PhotoTimeline, ProgramCard, Statement } from "@/components/sections";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
-import { Badge, ButtonLink, SectionHeading } from "@/components/ui";
+import { ButtonLink, SectionHeading } from "@/components/ui";
 import { asset } from "@/lib/asset";
 import { classTimeline, features, images, programs, skillCards } from "@/lib/content";
 
@@ -29,37 +29,30 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero: full-bleed photo, headline bottom-left, social proof centre, card bottom-right */}
-      <section className="p-1">
-        <div className="relative h-[calc(100svh-8px)] min-h-[36rem] md:min-h-[44rem] overflow-hidden rounded-3xl bg-navy">
-          <video
-            className="absolute inset-0 size-full object-cover"
-            poster={asset("/videos/hero-poster.jpg")}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-label="Drama Kids students performing and playing drama games"
-          >
-            <source src={asset("/videos/hero-mobile.mp4")} type="video/mp4" media="(max-width: 767px)" />
-            <source src={asset("/videos/hero.mp4")} type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30" />
-
-          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-8 px-5 pb-8 md:px-10 md:pb-10">
-            <div className="reveal flex flex-col gap-5">
-              <Badge>Now enrolling · Ages 4 to 18</Badge>
-              <h1 className="text-[44px] text-cream sm:text-[64px] md:text-[88px]">
-                The difference
-                <br />
-                is <span className="text-sun">dramatic.</span>
-              </h1>
-              <ButtonLink href="/find-a-class" variant="cream">
-                Find a Class
-              </ButtonLink>
-            </div>
-          </div>
+      <section className="home-poster relative isolate flex items-end overflow-hidden bg-navy">
+        <video
+          className="absolute inset-0 size-full object-cover"
+          poster={asset("/videos/hero-poster.jpg")}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-label="Drama Kids students performing and playing drama games"
+        >
+          <source src={asset("/videos/hero-mobile.mp4")} type="video/mp4" media="(max-width: 767px)" />
+          <source src={asset("/videos/hero.mp4")} type="video/mp4" />
+        </video>
+        <div className="poster-copy relative w-full px-5 pt-32 pb-9 text-white md:px-12 md:pb-14">
+          <h1 className="speech">
+            The difference
+            <br />
+            <span className="text-sun">is dramatic.</span>
+          </h1>
+          <p className="max-w-lg font-semibold md:text-lg">
+            After-school drama classes that help kids build confidence, make friends and find their voice.
+          </p>
+          <ButtonLink href="/find-a-class" variant="sun">Find a Class</ButtonLink>
         </div>
       </section>
 
@@ -72,7 +65,7 @@ export default function Home() {
 
         <div className="mt-20 grid grid-cols-2 gap-y-10 md:grid-cols-4">
           <StatColumn stats={leftStats} align="right" className="order-2 md:order-1" />
-          <div className="relative order-1 col-span-1 aspect-[4/5] overflow-hidden rounded-2xl md:order-2 md:mx-2">
+          <div className="relative order-1 col-span-1 aspect-[4/5] overflow-hidden angled-card md:order-2 md:mx-2">
             <Image
               src={images.laughing}
               alt="Students laughing together"
@@ -81,7 +74,7 @@ export default function Home() {
               className="object-cover"
             />
           </div>
-          <div className="relative order-1 col-span-1 aspect-[4/5] overflow-hidden rounded-2xl md:order-3 md:mx-2">
+          <div className="relative order-1 col-span-1 aspect-[4/5] overflow-hidden angled-card md:order-3 md:mx-2">
             <Image
               src={images.story}
               alt="A Drama Kids class"
@@ -131,30 +124,30 @@ export default function Home() {
 
       {/* Philosophy: oversized two-line title, four columns below */}
       <section className="container-x section-pad !pt-0">
-        <h2 className="mx-auto w-fit text-[17vw] leading-[0.9] tracking-[-0.05em] md:text-[150px]">
+        <h2 className="mx-auto w-fit text-[17vw] leading-[0.9] tracking-tight md:text-[150px]">
           <span className="block">the drama</span>
-          <span className="block text-right md:pl-[2.6em] md:text-left">Kids way</span>
+          <span className="block bg-lilac px-4 text-center -rotate-3">Kids way</span>
         </h2>
-        <div className="mt-16 grid gap-x-0 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div id="skills" className="mt-16 grid scroll-mt-28 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {skillCards.map((s, i) => (
-            <article key={s.title} className="flex flex-col gap-5 sm:px-2">
-              <div
-                className={`relative overflow-hidden rounded-2xl ${i % 2 === 0 ? "aspect-[4/5]" : "aspect-[4/3] lg:mt-auto"}`}
-              >
-                <Image src={s.image} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
-              </div>
-              <div className="px-1">
-                <h3 className="text-xl">{s.title}</h3>
-                <p className="mt-2 text-sm">{s.text}</p>
+            <article key={s.title} className="angled-card bg-[#11111a] p-0.5">
+              <div className={`h-full [clip-path:inherit] ${featureColors[i]}`}>
+                <div className="relative aspect-[4/3] border-b-2 border-[#11111a]">
+                  <Image src={s.image} alt="" fill sizes="(min-width: 1280px) 302px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                </div>
+                <div className="p-5 pb-6">
+                  <h3 className="skill-title">{s.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed">{s.text}</p>
+                </div>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      {/* Features: soft yellow panel, copy left, photo centre, icon list right */}
-      <section className="px-1">
-        <div className="rounded-3xl bg-sun/25 px-5 py-24 md:py-[12.5rem]">
+      {/* Features: soft yellow panel, copy left, puppet centre, icon list right */}
+      <section id="learning" className="panel-inset scroll-mt-24">
+        <div className="angled-panel bg-[#ffdb75] px-6 py-20 md:px-10 md:py-28">
           <div className="mx-auto grid max-w-[80rem] items-center gap-12 lg:grid-cols-4">
             <div className="flex flex-col gap-6">
               <h2 className="text-4xl md:text-5xl">
@@ -168,22 +161,21 @@ export default function Home() {
               </p>
               <ButtonLink href="/programs">How classes work</ButtonLink>
             </div>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl lg:col-span-2 lg:mx-auto lg:w-[26rem]">
-              <Image
-                src={images.circle}
-                alt="Students sitting in a circle during class"
-                fill
-                sizes="(min-width: 1024px) 26rem, 100vw"
-                className="object-cover"
-              />
-            </div>
+            <Image
+              src={asset("/images/sock-king-full.webp")}
+              alt="A striped sock puppet wearing a gold crown"
+              width={1033}
+              height={1522}
+              unoptimized
+              className="order-last -mb-20 h-auto w-full max-w-[19rem] self-end justify-self-center md:-mb-28 lg:order-none lg:col-span-2 lg:max-w-[23rem]"
+            />
             <ul className="flex flex-col gap-8">
               {features.map((f, i) => {
                 const Icon = featureIcons[i];
                 return (
                   <li key={f.title} className="flex gap-4">
                     <span
-                      className={`grid size-12 shrink-0 place-items-center rounded-lg text-navy ${featureColors[i]}`}
+                      className={`grid size-12 shrink-0 place-items-center angled-icon text-navy ${featureColors[i]}`}
                     >
                       <Icon />
                     </span>
@@ -199,22 +191,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* A class at Drama Kids: heading, wide photo, timeline bar overlaid at the bottom */}
-      <section className="section-pad">
-        <div className="container-x">
-          <SectionHeading
-            title="An hour at Drama Kids"
-            intro="A steady, playful routine helps kids feel safe to try something new. Here is how a typical class goes."
-          />
-        </div>
-        <PhotoTimeline
-          image={images.teaching}
-          alt="A Drama Kids teacher leading a class"
-          steps={classTimeline}
-          frameClassName="min-h-[40rem] md:min-h-[50rem]"
-          listClassName="grid-cols-2 md:grid-cols-3 xl:grid-cols-6"
-        />
-      </section>
+      <PhotoTimeline image={images.teaching} steps={classTimeline} />
 
       {/* Testimonials: big centred rotating quote */}
       <section className="container-x section-pad !pt-0">
@@ -245,7 +222,7 @@ function StatColumn({
             <br />
             {s.label[1]}
           </dt>
-          <dd className="text-3xl font-semibold tracking-[-0.8px] text-navy md:text-4xl xl:text-5xl">{s.value}</dd>
+          <dd className="stat text-4xl text-navy md:text-5xl xl:text-6xl">{s.value}</dd>
         </div>
       ))}
     </dl>

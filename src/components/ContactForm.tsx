@@ -11,7 +11,7 @@ const topics = [
 ];
 
 const field =
-  "w-full rounded-2xl bg-cream px-4 py-3.5 text-navy ring-1 ring-navy/10 placeholder:text-ink/50 focus:outline-none focus:ring-2 focus:ring-sun";
+  "w-full rounded-sm bg-cream px-4 py-3.5 text-navy ring-1 ring-navy/10 placeholder:text-ink/50 focus:outline-none focus:ring-2 focus:ring-sun";
 
 const fieldLabel = "flex flex-col gap-2 text-sm font-semibold text-navy";
 
@@ -26,7 +26,7 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="flex flex-col items-start justify-center gap-4 rounded-2xl bg-mint/60 p-10" role="status">
+      <div className="flex flex-col items-start justify-center gap-4 angled-card bg-mint/60 p-10" role="status">
         <h2 className="text-3xl">Thanks! Your message is on its way.</h2>
         <p className="text-navy/80">We&apos;ll get back to you as soon as we can.</p>
       </div>
@@ -34,7 +34,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 rounded-2xl bg-white p-6 md:grid-cols-2 md:p-10">
+    <form onSubmit={onSubmit} className="grid gap-4 angled-card bg-white p-6 md:grid-cols-2 md:p-10">
       <h2 className="text-3xl md:col-span-2">Send us a message</h2>
       <label className={fieldLabel}>
         First name
@@ -70,7 +70,7 @@ export function ContactForm() {
       </label>
       <button
         type="submit"
-        className="mt-2 h-14 w-fit rounded-full bg-navy px-8 text-[13px] font-semibold tracking-[0.02em] text-cream transition-transform hover:-translate-y-0.5 md:col-span-2"
+        className="action-link mt-2 h-14 w-fit bg-navy tracking-[0.02em] text-cream md:col-span-2"
       >
         Send message
       </button>

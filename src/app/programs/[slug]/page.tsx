@@ -54,6 +54,7 @@ export default async function ProgramPage({ params }: PageProps<"/programs/[slug
         }}
       />
       <PageHero
+        tone="mint"
         eyebrow={program.ages}
         title={program.name}
         intro={program.summary}
@@ -67,7 +68,7 @@ export default async function ProgramPage({ params }: PageProps<"/programs/[slug
       <section className="container-x pt-1">
         <dl className="grid gap-1 md:grid-cols-3">
           {facts.map((f) => (
-            <div key={f.label} className="flex flex-col gap-1 rounded-2xl bg-white p-7 text-center">
+            <div key={f.label} className="flex flex-col gap-1 angled-card bg-white p-7 text-center">
               <dt className="text-xs uppercase tracking-wider">{f.label}</dt>
               <dd className="text-2xl font-semibold tracking-[-0.5px] text-navy">{f.value}</dd>
             </div>
@@ -81,7 +82,7 @@ export default async function ProgramPage({ params }: PageProps<"/programs/[slug
         </Statement>
 
         <div className="mt-20 grid items-center gap-1 lg:grid-cols-4">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl lg:col-span-2">
+          <div className="relative aspect-[4/5] overflow-hidden angled-card lg:col-span-2">
             <Image
               src={bodyPhotos[index]}
               alt={`Students in a Drama Kids ${program.name} class`}
@@ -96,7 +97,7 @@ export default async function ProgramPage({ params }: PageProps<"/programs/[slug
               {program.highlights.map((h, i) => (
                 <li key={h} className="flex items-center gap-4">
                   <span
-                    className={`grid size-12 shrink-0 place-items-center rounded-lg text-sm font-bold text-navy ${highlightColors[Math.min(i, highlightColors.length - 1)]}`}
+                    className={`grid size-12 shrink-0 place-items-center angled-icon text-sm font-bold text-navy ${highlightColors[Math.min(i, highlightColors.length - 1)]}`}
                   >
                     {cardNumber(i)}
                   </span>

@@ -38,6 +38,7 @@ export default function OurStory() {
   return (
     <>
       <PageHero
+        tone="yellow"
         eyebrow="Our story"
         title={site.tagline}
         intro="For four decades we have used drama to help kids find their voice, on stage and everywhere else."
@@ -59,7 +60,7 @@ export default function OurStory() {
               Drama Kids is now taught across the U.S., Australia, New Zealand, South Africa, Southeast Asia and Europe.
             </p>
           </div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
+          <div className="relative aspect-[4/5] overflow-hidden angled-card">
             <Image
               src={images.laughing}
               alt="Drama Kids students laughing together in class"
@@ -72,8 +73,8 @@ export default function OurStory() {
 
         <dl className="mt-20 grid grid-cols-2 gap-1 md:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.label} className="flex flex-col gap-2 rounded-2xl bg-white p-8">
-              <dd className="text-4xl font-semibold tracking-[-0.8px] text-navy md:text-5xl">{s.value}</dd>
+            <div key={s.label} className="flex flex-col gap-2 angled-card bg-white p-3 sm:p-8">
+              <dd className="stat text-4xl text-navy md:text-5xl">{s.value}</dd>
               <dt className="order-first text-xs uppercase tracking-wider">{s.label}</dt>
             </div>
           ))}
@@ -87,9 +88,9 @@ export default function OurStory() {
           {timeline.map((t) => (
             <li
               key={t.year}
-              className={`flex min-h-[22rem] flex-col justify-between gap-10 rounded-3xl p-8 md:p-10 ${t.color}`}
+              className={`flex min-h-[22rem] flex-col justify-between gap-10 angled-card p-6 lg:p-10 ${t.color}`}
             >
-              <span className="text-6xl font-semibold tracking-[-0.05em] text-navy md:text-7xl">{t.year}</span>
+              <span className="text-6xl font-semibold tracking-[-0.05em] text-navy lg:text-7xl">{t.year}</span>
               <div>
                 <h3 className="text-xl">{t.title}</h3>
                 <p className="mt-2 text-navy/80">{t.text}</p>
@@ -100,15 +101,15 @@ export default function OurStory() {
       </section>
 
       {/* Skills: six numbered cards */}
-      <section className="px-1">
-        <div className="rounded-3xl bg-sun/25 px-5 py-24 md:py-40">
+      <section className="panel-inset">
+        <div className="angled-panel bg-sun/25 px-5 py-24 md:py-40">
           <div className="mx-auto flex max-w-[80rem] flex-col gap-14">
             <SectionHeading label="What kids gain" title="What every Drama Kid takes home" />
             <ul className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
               {skills.map((s, i) => (
-                <li key={s.title} className="flex flex-col gap-10 rounded-2xl bg-white p-8">
+                <li key={s.title} className="flex flex-col gap-10 angled-card bg-white p-3 sm:p-8">
                   <span
-                    className={`grid size-12 place-items-center rounded-lg text-sm font-bold text-navy ${skillColors[i]}`}
+                    className={`grid size-12 place-items-center angled-icon text-sm font-bold text-navy ${skillColors[i]}`}
                   >
                     {cardNumber(i)}
                   </span>
@@ -125,7 +126,7 @@ export default function OurStory() {
 
       {/* Franchise call to action */}
       <section className="container-x section-pad">
-        <div className="relative overflow-hidden rounded-3xl bg-navy">
+        <div className="relative overflow-hidden angled-panel bg-navy">
           <Image src={images.teaching} alt="" fill sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/10" />
           <div className="relative flex flex-col items-start gap-6 px-6 py-20 md:px-14 md:py-28">

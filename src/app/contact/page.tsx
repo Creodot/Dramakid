@@ -16,8 +16,9 @@ export default function Contact() {
   return (
     <>
       <PageHero
+        tone="lilac"
         eyebrow="Contact us"
-        title="Let's get connected"
+        title={<> Let&apos;s get <br /><span className="text-sun">connected</span></>}
         intro="Questions about classes, bringing Drama Kids to your school, or teaching with us? Send us a note."
         image={images.highFive}
         crumbs={[{ name: "Contact", path: "/contact" }]}
@@ -36,7 +37,7 @@ export default function Contact() {
         <div className="lg:col-span-2">
           <ContactForm />
         </div>
-        <div className="relative hidden overflow-hidden rounded-2xl lg:block">
+        <div className="relative hidden overflow-hidden angled-card lg:block">
           <Image
             src={images.teaching}
             alt="A Drama Kids teacher leading a class"

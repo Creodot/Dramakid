@@ -10,12 +10,12 @@ import { externalLinkProps } from "./ui";
 const menu = [...nav, { label: "Own a Franchise", href: site.franchiseUrl }];
 
 /**
- * One floating pill: logo, links and the Find a Class button.
+ * Floating navigation: logo, links and the Find a Class button.
  * Scrolling down collapses it to logo + button; scrolling up expands it again.
  */
 export function Header() {
   const [collapsed, setCollapsed] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
   const [open, setOpen] = useState(false);
   const anchorY = useRef(0);
   const isCollapsed = useRef(false);
@@ -41,7 +41,6 @@ export function Header() {
       frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const y = Math.min(Math.max(window.scrollY, 0), max);
-      setScrolled(y > 40);
       const delta = y - anchorY.current;
       if (y < 80 || !wide.matches) set(false, y);
       else if (!isCollapsed.current && delta > 24) set(true, y);
@@ -67,56 +66,44 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const expanded = !collapsed || open;
+  const expanded = !collapsed || open || keyboardFocus;
 
   return (
     <header
-      onFocusCapture={() => {
-        isCollapsed.current = false;
-        setCollapsed(false);
+      onFocusCapture={(event) => {
+        // Expanding on pointer focus would move the CTA between pointerdown and click.
+        if (event.target.matches(":focus-visible")) setKeyboardFocus(true);
       }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 md:pt-5"
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false);
+      }}
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-6 md:pt-9"
     >
       <div className="pointer-events-auto flex max-w-full flex-col">
-        <div
-          className={`flex items-center rounded-full py-2 pl-2 pr-2.5 backdrop-blur-md transition-[background-color,box-shadow] duration-500 ${
-            scrolled ? "bg-navy/85 shadow-[0_10px_30px_rgb(27_42_73/0.25)]" : "bg-navy/60"
-          }`}
-        >
-          <Link href="/" aria-label="Drama Kids home" className="shrink-0 rounded-full px-4 py-2">
-            <Image src={site.logo} alt="Drama Kids" width={194} height={51} className="h-8 w-auto md:h-9" preload />
+        <div className="flex items-center nav-frame bg-[#fffdf7] px-1.5 py-1 md:p-2">
+          <Link href="/" aria-label="Drama Kids home" className="shrink-0 px-1.5 py-2 md:px-4">
+            <Image src="/images/drama-kids-logo.svg" alt="Drama Kids" width={194} height={51} className="h-6 w-auto sm:h-8 md:h-9" preload />
           </Link>
 
-          {/* Links: the 0fr/1fr grid column animates the width open and shut. */}
-          <div
-            className={`hidden transition-[grid-template-columns,opacity] duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] xl:grid ${
-              expanded ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0"
-            }`}
-            aria-hidden={!expanded}
-          >
-            <nav aria-label="Primary" className="min-w-0 overflow-hidden">
-              <ul className="flex items-center gap-0.5 whitespace-nowrap px-3">
-                {menu.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      tabIndex={expanded ? undefined : -1}
-                      {...externalLinkProps(item.href)}
-                      className="block rounded-full px-3.5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.04em] text-cream transition-colors hover:bg-cream hover:text-navy"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-
-          <span className={`transition-[width] duration-500 ${expanded ? "w-0" : "w-0 xl:w-3"}`} />
+          <nav aria-label="Primary" className="nav-links hidden xl:block" inert={!expanded}>
+            <ul className="flex w-max items-center gap-0.5 whitespace-nowrap px-3">
+              {menu.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    {...externalLinkProps(item.href)}
+                    className="nav-item block px-3.5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.04em] text-navy"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <Link
             href="/find-a-class"
-            className="shrink-0 rounded-full bg-sun px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.04em] text-navy transition-colors hover:bg-cream"
+            className="nav-button ml-1 shrink-0 bg-sun px-2 py-3 text-[11px] sm:px-5 sm:text-[13px] font-semibold uppercase tracking-[0.04em] text-navy"
           >
             Find a Class
           </Link>
@@ -126,7 +113,7 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="ml-1 grid size-11 shrink-0 place-items-center rounded-full bg-white/15 text-cream xl:hidden"
+            className="nav-button ml-2 grid size-11 shrink-0 place-items-center bg-navy text-cream xl:hidden"
           >
             <span className="relative block h-3 w-4">
               <span
@@ -140,7 +127,7 @@ export function Header() {
         </div>
 
         {open && (
-          <nav id="mobile-nav" aria-label="Mobile" className="mt-2 rounded-3xl bg-cream p-3 shadow-xl xl:hidden">
+          <nav id="mobile-nav" aria-label="Mobile" className="mt-2 nav-frame bg-cream p-3 xl:hidden">
             <ul className="flex flex-col">
               {menu.map((item) => (
                 <li key={item.label}>
@@ -148,7 +135,7 @@ export function Header() {
                     href={item.href}
                     onClick={() => setOpen(false)}
                     {...externalLinkProps(item.href)}
-                    className="block rounded-2xl px-4 py-3 text-lg font-semibold text-navy hover:bg-white"
+                    className="nav-item block px-4 py-3 text-lg font-semibold text-navy"
                   >
                     {item.label}
                   </Link>

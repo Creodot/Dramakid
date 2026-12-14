@@ -16,8 +16,9 @@ export default function Testimonials() {
   return (
     <>
       <PageHero
+        tone="coral"
         eyebrow="Testimonials"
-        title="In their own words"
+        title={<> In their own <br /><span className="text-sun">words</span></>}
         intro="Parents, teachers and students on what Drama Kids has meant for confidence, self-esteem and communication."
         image={images.smiling}
         crumbs={[{ name: "Testimonials", path: "/testimonials" }]}
@@ -37,7 +38,7 @@ export default function Testimonials() {
         <SectionHeading label="Watch" title="Video stories" />
         <div className="mt-14 grid gap-1 md:grid-cols-2">
           {videoTestimonials.map((id, i) => (
-            <div key={id} className="relative aspect-video overflow-hidden rounded-2xl bg-navy">
+            <div key={id} className="relative grid aspect-video overflow-hidden angled-card bg-navy">
               <VideoFacade id={id} title={`Drama Kids video testimonial ${i + 1}`} />
             </div>
           ))}

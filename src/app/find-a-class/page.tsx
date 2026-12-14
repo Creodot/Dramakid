@@ -18,8 +18,9 @@ export default function FindAClass() {
   return (
     <>
       <PageHero
+        tone="mint"
         eyebrow="#1 drama & theatre school"
-        title="Find a class near you"
+        title={<> Find a class <br /><span className="text-sun">near you</span></>}
         intro="Drama Kids runs in schools and communities across the U.S. Open the location map to find your local Drama Kids, class times and locations."
         image={images.laughing}
         crumbs={[{ name: "Find a Class", path: "/find-a-class" }]}

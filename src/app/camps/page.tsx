@@ -20,6 +20,7 @@ export default function Camps() {
   return (
     <>
       <PageHero
+        tone="coral"
         eyebrow="Camps & events"
         title={
           <>
@@ -39,7 +40,7 @@ export default function Camps() {
         </Statement>
         <dl className="mt-16 grid gap-1 md:grid-cols-3">
           {details.map((d) => (
-            <div key={d.label} className="flex flex-col gap-1 rounded-2xl bg-white p-8 text-center">
+            <div key={d.label} className="flex flex-col gap-1 angled-card bg-white p-3 sm:p-8 text-center">
               <dt className="text-xs uppercase tracking-wider">{d.label}</dt>
               <dd className="text-3xl font-semibold tracking-[-0.8px] text-navy">{d.value}</dd>
             </div>

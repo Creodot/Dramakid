@@ -21,7 +21,7 @@ export function NewsletterForm() {
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-3">
-      <div className="flex items-center rounded-full bg-white p-1 ring-1 ring-navy/10 focus-within:ring-2 focus-within:ring-navy">
+      <div className="grid gap-2">
         <label htmlFor="newsletter-email" className="sr-only">
           Email address
         </label>
@@ -31,17 +31,17 @@ export function NewsletterForm() {
           required
           placeholder="Email address"
           autoComplete="email"
-          className="min-w-0 flex-1 bg-transparent px-4 text-sm text-navy placeholder:text-ink/60 focus:outline-none"
+          className="min-w-0 border-2 border-[#11111a] bg-white px-4 py-3 text-base text-navy placeholder:text-ink"
         />
         <button
           type="submit"
-          className="rounded-full bg-navy px-5 py-3 text-[13px] font-semibold text-cream hover:bg-ink"
+          className="action-link cursor-pointer bg-sun py-3 text-navy hover:bg-mint"
         >
           Subscribe
         </button>
       </div>
-      <label className="flex items-center gap-2 text-xs text-cream/70">
-        <input type="checkbox" required className="size-4 accent-sun" />I agree to receive emails from Drama Kids
+      <label className="flex items-start gap-2 text-xs text-cream">
+        <input type="checkbox" required className="size-4 shrink-0 accent-sun" />I agree to receive emails from Drama Kids
       </label>
     </form>
   );

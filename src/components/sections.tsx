@@ -4,10 +4,11 @@ import type { ReactNode } from "react";
 import { type Faq, type Program, type Testimonial, ageGroups, classFormats } from "@/lib/content";
 import { type Crumb, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import { JsonLd } from "./JsonLd";
-import { ArrowIcon, Badge, QuoteMark, SectionHeading, accentBg, cardNumber } from "./ui";
+import { ArrowIcon, QuoteMark, SectionHeading, accentBg, cardNumber } from "./ui";
 
-/** Inner-page hero: full-bleed photo frame like the home hero, with breadcrumbs above the title. */
+/** Campaign poster with a framed page photo. */
 export function PageHero({
+  tone = "sky",
   eyebrow,
   title,
   intro,
@@ -15,6 +16,7 @@ export function PageHero({
   crumbs,
   children,
 }: {
+  tone?: "sky" | "coral" | "mint" | "lilac" | "yellow";
   eyebrow: string;
   title: ReactNode;
   intro?: ReactNode;
@@ -25,24 +27,22 @@ export function PageHero({
 }) {
   const trail = crumbs && [{ name: "Home", path: "/" }, ...crumbs];
   return (
-    <section className="p-1">
+    <section className={`poster angled-panel poster-${tone}`}>
       {trail && <JsonLd data={breadcrumbJsonLd(trail)} />}
-      <div className="relative flex min-h-[38rem] items-end overflow-hidden rounded-3xl bg-navy md:min-h-[44rem]">
-        <Image src={image} alt="" fill preload fetchPriority="high" sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/25 to-transparent" />
-        <div className="reveal relative flex w-full flex-col gap-5 px-5 pb-12 pt-36 md:px-10 md:pb-14">
+      <div className="poster-grid">
+        <div className="poster-copy">
           {trail && (
             <nav aria-label="Breadcrumb">
-              <ol className="flex flex-wrap items-center gap-2 text-[13px] text-cream/70">
+              <ol className="flex flex-wrap items-center gap-2 text-[13px] text-navy">
                 {trail.map((c, i) => (
                   <li key={c.path} className="flex items-center gap-2">
                     {i > 0 && <span aria-hidden="true">/</span>}
                     {i === trail.length - 1 ? (
-                      <span aria-current="page" className="text-cream">
+                      <span aria-current="page" className="font-bold">
                         {c.name}
                       </span>
                     ) : (
-                      <Link href={c.path} className="transition-colors hover:text-sun">
+                      <Link href={c.path} className="transition-colors hover:underline">
                         {c.name}
                       </Link>
                     )}
@@ -51,10 +51,18 @@ export function PageHero({
               </ol>
             </nav>
           )}
-          <Badge>{eyebrow}</Badge>
-          <h1 className="max-w-4xl text-5xl text-cream md:text-[80px]">{title}</h1>
-          {intro && <p className="max-w-xl text-cream/85 md:text-lg">{intro}</p>}
+          <p className="label">{eyebrow}</p>
+          <h1 className="speech">{title}</h1>
+          {intro && <p className="max-w-lg font-semibold md:text-lg">{intro}</p>}
           {children}
+        </div>
+        <div className="film">
+          <div className="relative size-full overflow-hidden">
+            <Image src={image} alt="" fill preload sizes="(min-width: 900px) 50vw, 100vw" className="object-cover" />
+          </div>
+          <svg aria-hidden="true" viewBox="0 0 90 75" className="absolute -right-[4%] -top-[16%] w-[13%]">
+            <path fill="#11111a" d="M5 48 16 3 26 6 13 49ZM25 50 61 10 69 18 31 56ZM40 62 84 47 87 58 42 70Z" />
+          </svg>
         </div>
       </div>
     </section>
@@ -72,7 +80,7 @@ export function FaqSection({ faqs, title = "Questions parents ask" }: { faqs: Fa
         </div>
         <div className="flex flex-col gap-1 lg:col-span-3">
           {faqs.map((f) => (
-            <details key={f.question} className="group rounded-2xl bg-white px-6 py-5 md:px-8">
+            <details key={f.question} className="group angled-card bg-white px-6 py-5 md:px-8">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-semibold text-navy [&::-webkit-details-marker]:hidden">
                 <h3 className="text-base md:text-lg">{f.question}</h3>
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-cream text-navy transition-transform duration-300 group-open:rotate-45">
@@ -98,7 +106,7 @@ export function AgeGroupGrid({ className = "" }: { className?: string }) {
         <li key={a.ages}>
           <Link
             href={`/programs/${a.slug}`}
-            className={`group flex aspect-square flex-col justify-between rounded-2xl p-6 md:p-7 ${a.color}`}
+            className={`group flex aspect-square flex-col justify-between angled-card p-6 md:p-7 ${a.color}`}
           >
             <span className="flex items-center justify-between">
               <span className="label">{a.program}</span>
@@ -154,7 +162,7 @@ export function ProgramCard({
   return (
     <Link
       href={`/programs/${program.slug}`}
-      className={`group relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-2xl bg-navy ${className}`}
+      className={`group relative flex aspect-[3/4] flex-col justify-end overflow-hidden angled-card bg-navy ${className}`}
     >
       <PhotoCardBackdrop
         image={program.image}
@@ -195,7 +203,7 @@ export function PhotoCard({
   children: ReactNode;
 }) {
   return (
-    <article className={`relative flex flex-col justify-end overflow-hidden rounded-2xl ${className}`}>
+    <article className={`relative flex flex-col justify-end overflow-hidden angled-card ${className}`}>
       <PhotoCardBackdrop image={image} sizes={sizes} index={index} />
       {children}
     </article>
@@ -235,46 +243,35 @@ export function Statement({ label, note, children }: { label: string; note?: Rea
   );
 }
 
-type TimelineStep = { time: string; title?: string; text: string };
+type TimelineStep = { time: string; title: string; text: string };
 
-const timelineDots = ["bg-coral", "bg-mint"];
-
-/** Wide photo with a white timeline bar overlaid along its bottom edge. */
-export function PhotoTimeline({
-  image,
-  alt,
-  steps,
-  frameClassName,
-  listClassName,
-}: {
-  image: string;
-  alt: string;
-  steps: TimelineStep[];
-  /** Min-height of the photo frame. */
-  frameClassName: string;
-  /** Grid columns of the timeline bar. */
-  listClassName: string;
-}) {
+export function PhotoTimeline({ image, steps }: { image: string; steps: TimelineStep[] }) {
   return (
-    <div className="mt-14 px-1">
-      <div className={`relative flex items-end overflow-hidden rounded-3xl p-4 md:p-8 ${frameClassName}`}>
-        <Image src={image} alt={alt} fill sizes="100vw" className="object-cover" />
-        <ol className={`relative grid w-full gap-6 rounded-2xl bg-white p-6 md:p-8 ${listClassName}`}>
-          {steps.map((step, i) => (
-            <li key={step.time} className="flex flex-col gap-2">
-              <span className="flex items-center gap-2">
-                <span className={`size-2 rounded-full ${timelineDots[i % 2]}`} />
-                <span className="rounded-full bg-[#7c7c7c2e] px-2 py-0.5 text-xs font-semibold text-navy">
-                  {step.time}
-                </span>
-              </span>
-              {step.title && <h3 className="text-base">{step.title}</h3>}
-              <p className="text-sm">{step.text}</p>
+    <section id="class-schedule" className="container-x section-pad scroll-mt-6">
+      <div className="angled-panel poster-lilac grid items-center gap-12 bg-lilac px-5 py-12 sm:px-12 lg:grid-cols-2 lg:gap-20 lg:p-16">
+        <div className="flex flex-col items-center gap-7">
+          <h2 className="speech text-[clamp(2.5rem,10vw,5rem)] lg:text-[5.5vw] xl:text-[4.75rem]">
+            60 minutes <br /><span className="text-sun">at Drama Kids</span>
+          </h2>
+          <div className="film w-[94%] !aspect-[1.65] !rotate-3">
+            <div className="relative size-full">
+              <Image src={image} alt="A Drama Kids teacher leading a class" fill sizes="(min-width: 1024px) 490px, 85vw" className="object-cover" />
+            </div>
+          </div>
+        </div>
+        <ol className="class-steps">
+          {steps.map((step) => (
+            <li key={step.time}>
+              <span className="font-bold text-[#782138]">{step.time}</span>
+              <div>
+                <h3 className="text-lg font-bold">{step.title}</h3>
+                <p className="mt-1 text-sm">{step.text}</p>
+              </div>
             </li>
           ))}
         </ol>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -289,7 +286,7 @@ export function TestimonialCard({
   className?: string;
 }) {
   return (
-    <li className={`flex flex-col gap-6 rounded-2xl bg-white p-8 ${className}`}>
+    <li className={`flex flex-col gap-6 angled-card bg-white p-8 ${className}`}>
       <QuoteMark className="h-6 w-8 text-navy/10" />
       <blockquote className="font-medium text-navy">&ldquo;{testimonial.quote}&rdquo;</blockquote>
       <p className={`flex items-center gap-3 ${pinAuthor ? "mt-auto" : ""}`}>

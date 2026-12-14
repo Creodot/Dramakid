@@ -37,8 +37,8 @@ const columns = [
 /** CTA photo band, giant wordmark, then newsletter + link columns, as in the reference footer. */
 export function Footer() {
   return (
-    <footer className="p-1">
-      <div className="relative isolate overflow-hidden rounded-3xl">
+    <footer className="site-footer">
+      <div className="relative isolate overflow-hidden">
         <div className="relative overflow-hidden bg-[#030202]">
           <Image
             src="/images/footer-brick-wall.jpg"
@@ -49,7 +49,7 @@ export function Footer() {
           />
           <div className="relative z-10 flex min-h-[34rem] flex-col items-center justify-center gap-8 px-5 py-32 text-center md:min-h-[40rem]">
             <h2 className="max-w-xl text-4xl text-cream md:text-6xl">Not sure which class is right?</h2>
-            <ButtonLink href="/find-a-class" variant="cream">
+            <ButtonLink href="/find-a-class" variant="sun">
               Find a Class
             </ButtonLink>
           </div>

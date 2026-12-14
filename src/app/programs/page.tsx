@@ -15,7 +15,7 @@ export default function Programs() {
     <>
       <PageHero
         eyebrow="Programs · Ages 4 to 18"
-        title="The Drama Kids difference"
+        title={<> The Drama Kids <br /><span className="text-sun">difference</span></>}
         intro="Positive encouragement and unique drama activities that meet every child where they are."
         image={images.line}
         crumbs={[{ name: "Programs", path: "/programs" }]}
@@ -35,8 +35,8 @@ export default function Programs() {
       </section>
 
       {/* Age guide: each tile jumps to its program */}
-      <section className="px-1">
-        <div className="rounded-3xl bg-sun/25 px-5 py-24 md:py-32">
+      <section className="panel-inset">
+        <div className="angled-panel bg-sun/25 px-5 py-24 md:py-32">
           <div className="mx-auto flex max-w-[80rem] flex-col gap-14">
             <SectionHeading label="Age guide" title="Not sure where to start?" intro="Start with your child's age." />
             <AgeGroupGrid />

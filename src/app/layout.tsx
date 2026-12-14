@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Parkinsans } from "next/font/google";
+import { Bebas_Neue, DM_Mono, Parkinsans } from "next/font/google";
 import { CurtainIntro } from "@/components/CurtainIntro";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -8,6 +8,9 @@ import { asset } from "@/lib/asset";
 import { site } from "@/lib/content";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
+
+const display = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-display" });
+const mono = DM_Mono({ weight: "400", subsets: ["latin"], variable: "--font-mono-label" });
 
 const parkinsans = Parkinsans({
   variable: "--font-parkinsans",
@@ -68,7 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <Header />
-        <main id="main" className="flex-1">
+        <main id="main" className={`${display.variable} ${mono.variable} flex-1`}>
           {children}
         </main>
         <Footer />
